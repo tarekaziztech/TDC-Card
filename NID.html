@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NID-By TDC</title>
+  <style>
+@font-face {
+  font-family: "BanglaCustom";
+  src: url("bdfontN.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "BanglaCustomB";
+  src: url("bdfontB.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "bdSignfont";
+  src: url("Kobiguru.ttf") format("TrueType");
+  font-weight: normal;
+  font-style: normal;
+}
+@page {
+  size: A4;
+  margin: 2mm 15mm;
+}
+
+body {
+  font-family: "BanglaCustom", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+}
+.page {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 3mm; /* দুই কার্ডের মাঝে ফাঁকা */
+  margin-top: 10mm;
+}
+.id-card {
+  width: 3.6in;
+  height: 2.23in;
+  border: 1pt solid black;
+  padding: 1mm;
+  box-sizing: border-box;
+  font-size: 10pt;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid black;
+  margin: 0 -4px 0 -4px;
+}
+.id-header {
+  font-family: "BanglaCustomB", sans-serif;
+  text-align: center;
+  font-size: 9pt;
+  margin-left: -10px;
+}
+.id-body {
+  display: flex;
+  gap: 2.5mm;
+}
+
+.Photo-Sign {
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  gap: 10px;
+}
+
+.logoPosition {
+  position: relative; /* child absolute control করার জন্য */
+}
+
+.middlelogo {
+  position: absolute;
+  top: 48%;
+  left: 55%;
+  transform: translate(-50%, -50%); /* পুরো div এর মধ্যে exact center */
+  opacity: 0.35; /* ৫০% */
+  height: 110px; /* আপনার আগে দেওয়া সাইজ */
+  z-index: 0; /* নিচে থাকবে */
+}
+
+.detail-container {
+  display: flex;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+.dlabel {
+  margin-bottom: 7px;
+  font-family: "BanglaCustom";
+  font-size: 15px;
+}
+
+/*Back Side*/
+
+.header-container-back {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid black;
+  margin: 0 -4px 0 -4px;
+}
+
+.id-header-back {
+  font-family: "BanglaCustomB", sans-serif;
+  text-align: center;
+  margin-left: -5px;
+}
+
+.addr {
+  display: flex;
+  font-size: 9pt;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.midleinfoback {
+  border-bottom: 1px solid black;
+  margin: 0 -4px 0 -4px;
+}
+
+.doptext {
+  display: flex;
+  justify-content: space-between; /* বাম-ডানকে আলাদা করে */
+  width: 100%;
+  align-items: center;
+  margin-top: 15px;
+}
+.left-info {
+  margin-left: auto; /* ডান দিকে ঠেলে দিবে */
+  margin-right: -20px;
+  margin-bottom: -2px;
+}
+.doif {
+  margin-left: 25px;
+  font-size: 10pt;
+}
+
+#nameBN {
+  color: black;
+  font-weight: bold;
+}
+
+.barcode {
+  height: 150px;
+  width: 100%;
+}
+
+.barcode417 {
+  width: 100%;
+  height: 50px;
+  margin-top: 7px;
+}
+
+@media print {
+  .barcode,
+  .left-info {
+    -webkit-print-color-just: exact; /* Chrome/Safari */
+    print-color-adjust: exact; /* Firefox */
+  }
+}
+
+/* Fixed action buttons */
+.action-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(255,255,255,.96);
+  border-top: 1px solid #ddd;
+  z-index: 9999;
+}
+.action-bar button {
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font: 600 15px Arial, sans-serif;
+}
+.download-btn {
+  min-width: 150px;
+  padding: 0 18px;
+  color: #fff;
+  background: #1769aa;
+}
+.edit-btn {
+  width: 44px;
+  color: #222;
+  background: #e9edf2;
+}
+.action-bar button:disabled { opacity: .65; cursor: wait; }
+@media print {
+  .action-bar { display: none !important; }
+}
+
+/* Mobile: keep the ID cards at the exact desktop dimensions,
+   while adapting only the fixed action buttons to the screen. */
+@media screen and (max-width: 600px) {
+  body {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .page {
+    width: max-content;
+    justify-content: flex-start;
+    gap: 3mm;
+    margin: 10mm auto 80px;
+  }
+
+  .id-card {
+    flex: 0 0 3.6in;
+    width: 3.6in;
+    height: 2.23in;
+  }
+
+  .action-bar {
+    gap: 8px;
+    padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+  }
+
+  .action-bar .download-btn {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .action-bar .edit-btn {
+    flex: 0 0 44px;
+    width: 44px;
+  }
+}
+
+  </style>
+</head>
+  
+<body>
+  <div class="page">
+    <!-- Left Card -->
+    <div class="id-card">
+      
+      <div class="header-container">
+      
+      
+      
+        <div class="dlogo">
+        <img src="glogo.png" style="height: 40px; margin-left: 5px">
+        </div>
+  
+      <div class="id-header" style="margin-left: 7px">
+        
+        
+        
+        <strong style="font-size: 15pt;">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</strong>
+        <br>
+        <span style="color: green;  font-family: Arial, Helvetica, sans-serif; font-size: 9pt">Government of the People's Republic of Bangladesh</span>
+        <br>
+        <span style="color: red;  font-family: Arial, Helvetica, sans-serif; font-size: 9pt;">NATIONAL ID CARD <span style="color: black; font-family: 'BanglaCustom'; padding-left: 5px; font-size: 11pt"> /   জাতীয় পরিচয় পত্র </span></span>
+      
+      </div>
+      </div>
+      
+      
+      
+      <div class="logoPosition">
+      <img class="middlelogo" src="SLogo.svg" height="110px">
+            
+      
+      
+      <div class="detail-container">
+      
+      
+      
+      <div class="Photo-Sign">
+      <img id="user-photo" src="useric.jpg" style="height: 92px; width: 70px; background-color: aliceblue; margin-bottom: px">
+      <img id="user-sign" src="Signic.png" style="width: auto; height: 30px; max-width: 70px; max-height: 33px; background-color: aliceblue">
+      </div>
+        
+        
+        
+        
+        <div>
+        <div class="TDetail" style="display: flex;">
+          
+          
+        <div class="detailsDefault">
+          <div class="dlabel" style="font-size: 16px"> নাম: </div>
+          <div class="dlabel" style="font-family: sans-serif; font-size: 9pt; margin-bottom: 5px"> Name: </div>
+          <div id="fatherOrhusbandDrop" class="dlabel"> পিতা: </div>
+          <div class="dlabel"> মাতা: </div>
+        
+        </div>
+        
+        
+        <div class="get-data" style="margin-left: 8px">
+          <div id="nameBN" class="dlabel"> <span id="bnname"> তারেক আজিজ</span> </div>
+          <div id="nameEN" class="dlabel" style="font-family: sans-serif; font-size: 9pt; margin-bottom: 5px"> Tarek Aziz </div>
+          <div id="fatherOrhusbandName" class="dlabel"> আজিজুল ইসলাম </div>
+          <div id="motherName" class="dlabel"> লাভলী আক্তার </div>
+        
+        
+        </div>
+          </div>
+          <div class="dob-id">
+          <div class="dlabel" style="font-family: Arial, Helvetica, sans-serifl; font-size: 9pt"> Date of Birth: <span id="dob" style="color: red; padding-left: 5px">01 Nov 1996 </span> </div>
+          <div class="dlabel" style="font-family: Arial, Helvetica, sans-serif ; font-size: 10pt"> ID NO: <strong id="IdNo" style=" font-size: 10pt; color: red; padding-left: 5px">2401992728 </strong></div>
+        </div>
+          </div>
+        
+        
+        
+        
+        
+              </div>
+
+        
+        
+        </div>
+      
+      
+      
+      
+      
+    </div>
+
+    <!-- Right Card -->
+    <div class="id-card">
+      <div class=".id-header-back" style="margin-top: -2px; align-items: center">
+        
+        
+        
+        <div class="header-container-back" style="border-bottom: 1px solid black">
+        <span style="font-size: 13px; text-align: center">
+          
+          এই কার্ডটি গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের সম্পত্তি। কার্ডটি ব্যবহারকারী ব্যতীত অন্য
+          কোথাও পাওয়া গেলে নিকটস্থ পোস্ট অফিসে জমা দেবার জন্য অনুরোধ করা হলো।
+          </span>
+        </div>
+        <div class="addr">
+        <div style="font-size: 12px;">ঠিকানা:</div>
+        <div class="address" id="FullAddress" style="margin-right: 2px; height: 35px">বাসা/হোল্ডিং: ভুল্লিরডাঙ্গা, গ্রাম/রাস্তা: ডাঙ্গা মসজিদপাড়া,  খানসামা, দিনাজপুর</div>
+        </div>
+        
+        
+        <div class="midleinfoback">
+        
+       <div class="doptext">
+         <span style="font-size: 9pt; margin-left: 3px"> রক্তের গ্রুপ <span style="margin-left: 3px; font-family: Arial; font-size: 10px"> / Blood Group: <strong style="margin-left: 3px; color: red" id="blG">A+</strong> </span></span>
+            
+         <span style="font-size: 9pt; margin-left: 30px;"> জন্মস্থান: <span style="margin-left: 3px;" id="dop"> দিনাজপুর </span></span>
+        <div class="left-info">
+         <span style="font-size: 11px; margin-right: 20px; background-color: black; color: white">মুদ্রন: ০১</span>
+         </div>
+          </div>
+        </div>
+       
+        
+        
+        
+        <div class="auth">
+          <div class="authsign" style="margin-top: 5px"></div>
+          <img src="AuthSign.png" style="width: 100px">
+           <div style="display: flex">
+<span>প্রদানকারী কর্তৃপক্ষের স্বাক্ষর</span>
+             <div style="text-align: right; margin-left: 60px">
+                 <span class="doif">প্রদানের তারিখ: <span id="doi" style="margin-left: 3px">২১/০৯/২০২৫</span></span>            
+           </div>
+          
+           
+          </div>
+        
+        
+        </div>
+        
+         
+        
+      </div>
+      <div id="pdf417-barcode" class="barcode">
+        <img src="barcode.png" class="barcode417" id="barcodeimg">
+        </div>
+      
+    </div>
+  </div>
+  
+  
+  
+  
+
+ 
+
+  <script>
+  // Load the PDF library from more than one CDN for better reliability.
+  window.html2pdfReady = new Promise((resolve, reject) => {
+    const urls = [
+      "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js",
+      "https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js",
+      "https://unpkg.com/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"
+    ];
+    let index = 0;
+    const loadNext = () => {
+      if (index >= urls.length) return reject(new Error("PDF library could not be loaded"));
+      const script = document.createElement("script");
+      script.src = urls[index++];
+      script.onload = () => (typeof window.html2pdf === "function") ? resolve() : loadNext();
+      script.onerror = loadNext;
+      document.head.appendChild(script);
+    };
+    loadNext();
+  });
+</script>
+  <script>
+// লোকালস্টোরেজ থেকে ডেটা আনা
+const data = JSON.parse(localStorage.getItem("nidData") || "{}");
+
+if (data) {
+  document.getElementById("user-photo").src = data.photo || "useric.jpg";
+  document.getElementById("user-sign").src = data.sign || "Signic.png";
+  document.getElementById("nameBN").innerText = data.nameBN || "";
+  document.getElementById("nameEN").innerText = data.nameEN || "";
+  document.getElementById("IdNo").innerText = data.nid || "";
+  document.getElementById("fatherOrhusbandDrop").innerText = data.fatherOrhusbandDrop || "";
+  document.getElementById("fatherOrhusbandName").innerText = data.fatherOrhusbandName || "";
+  document.getElementById("motherName").innerText = data.motherName || "";
+  document.getElementById("dob").innerText = data.dob || "";
+  document.getElementById("dop").innerText = data.dop || "";
+  document.getElementById("blG").innerText = data.blG || "";
+  document.getElementById("doi").innerText = data.doi || "";
+  document.getElementById("FullAddress").innerText = data.FullAddress || "";
+
+  // বারকোড ইমেজ সেট করা
+  if (data.barcodeURL) {
+      document.getElementById("barcodeimg").src = data.barcodeURL;
+  }
+
+}
+
+async function downloadNidPdf() {
+  const button = document.getElementById("downloadPdfBtn");
+  const buttonText = document.getElementById("downloadBtnText");
+  const idText = (document.getElementById("IdNo")?.innerText || "").trim();
+  const idNo = idText || String(data.nid || "").trim();
+  const safeId = idNo.replace(/[^a-zA-Z0-9_-]/g, "") || "unknown";
+  const fileName = "nid-" + safeId + ".pdf";
+  const cardPage = document.querySelector(".page");
+
+  if (!cardPage) {
+    alert("কার্ড পাওয়া যায়নি।");
+    return;
+  }
+
+  button.disabled = true;
+  buttonText.textContent = "Preparing...";
+
+  try {
+    // Wait for the PDF library; multiple CDN addresses are tried above.
+    await window.html2pdfReady;
+    await document.fonts.ready;
+
+    const images = Array.from(cardPage.querySelectorAll("img"));
+    await Promise.all(images.map(img => {
+      if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+      return new Promise(resolve => {
+        img.onload = resolve;
+        img.onerror = resolve;
+      });
+    }));
+
+    const options = {
+      margin: 0,
+      filename: fileName,
+      image: { type: "jpeg", quality: 0.98 },
+      html2canvas: {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: "#ffffff",
+        scrollX: 0,
+        scrollY: 0
+      },
+      jsPDF: { unit: "mm", format: "a4", orientation: "Potrait" },
+      pagebreak: { mode: ["avoid-all", "css", "legacy"] }
+    };
+
+    // Android WebView: if the app exposes this JS bridge, send the PDF to native
+    // Android code so it can save to Downloads with the correct filename.
+    if (window.Android && typeof window.Android.savePdf === "function") {
+      buttonText.textContent = "Creating PDF...";
+      const dataUri = await html2pdf().set(options).from(cardPage).outputPdf("datauristring");
+      const base64 = dataUri.substring(dataUri.indexOf(",") + 1);
+      window.Android.savePdf(base64, fileName);
+      buttonText.textContent = "Sent to Downloads";
+      return;
+    }
+
+    // Normal desktop/mobile browser download.
+    const pdfBlob = await html2pdf().set(options).from(cardPage).outputPdf("blob");
+    const blobUrl = URL.createObjectURL(pdfBlob);
+    const link = document.createElement("a");
+    link.href = blobUrl;
+    link.download = fileName;
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 30000);
+
+  } catch (error) {
+    console.error("PDF download failed:", error);
+    // Last-resort fallback: browser's native Save as PDF / print dialog.
+    alert("সরাসরি PDF ডাউনলোড চালু করা যায়নি। এখন Print/Save as PDF খুলবে।");
+    window.print();
+  } finally {
+    button.disabled = false;
+    buttonText.textContent = "Download PDF";
+  }
+}
+
+function goBackToEdit() {
+  // Prefer an explicit form URL if the form page saved one.
+  const savedUrl = data.returnUrl || data.formUrl || localStorage.getItem("nidFormUrl");
+  if (savedUrl) {
+    window.location.href = savedUrl;
+    return;
+  }
+
+  // When opened from the form page, referrer is the most reliable route.
+  if (document.referrer) {
+    try {
+      const ref = new URL(document.referrer);
+      if (ref.protocol === "http:" || ref.protocol === "https:" || ref.protocol === "file:") {
+        window.location.href = document.referrer;
+        return;
+      }
+    } catch (e) {}
+  }
+
+  // Do not block the back action with a history.length check: some browsers and
+  // Android WebViews report a short history even when back navigation is valid.
+  window.history.go(-1);
+}
+</script>
+
+  
+  
+  
+  
+  
+  
+  
+  
+</body>
+</html>

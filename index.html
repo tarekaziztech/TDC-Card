@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NID Form</title>
+<style>
+@font-face {
+    font-family: 'BanglaCustom';
+    src: url('bdfontN.otf') format('opentype');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'BanglaCustom', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #eef3ff 0%, #dceeff 48%, #e9f2ff 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px 112px;
+}
+
+.card {
+    background: #fff;
+    width: 100%;
+    max-width: 520px;
+    border: 1px solid rgba(148, 163, 184, .22);
+    border-radius: 22px;
+    box-shadow: 0 18px 50px rgba(30, 64, 175, .13);
+    overflow: hidden;
+    animation: fadeIn .7s ease-in-out;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+h2 {
+    text-align: center;
+    color: #172554;
+    margin-bottom: 18px;
+    font-weight: bold;
+    font-size: 25px;
+}
+
+label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 6px;
+    display: block;
+}
+
+input[type="text"], input[type="number"], select, textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #dbe3ef;
+    border-radius: 11px;
+    margin-bottom: 15px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    font-size: 14px;
+    background: #fbfdff;
+    color: #1e293b;
+}
+
+input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, .12);
+    background: #fff;
+}
+
+textarea {
+    resize: none;
+}
+
+/* জন্মতারিখ: অন্য ইনপুটের সমান প্রস্থ, পাশে আলাদা ক্যালেন্ডার */
+.dob-field { position: relative; display: flex; align-items: stretch; gap: 8px; width: 100%; margin-bottom: 15px; }
+.dob-field input[type="text"] { flex: 1 1 auto; min-width: 0; width: 100%; margin: 0; min-height: 44px; letter-spacing: .02em; }
+.dob-calendar-btn {
+    flex: 0 0 46px; width: 46px; min-height: 44px; border: 1px solid #dbe3ef; border-radius: 11px;
+    background: #f8fbff; color: #31558c; display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: .2s;
+}
+.dob-calendar-btn:hover { border-color: #3b82f6; background: #eff6ff; }
+.dob-calendar-btn svg { width: 21px; height: 21px; }
+#dobCalendarInput { position: absolute; right: 0; top: 0; width: 46px; height: 44px; opacity: 0; pointer-events: none; }
+
+.img-box {
+    text-align: center;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    align-items: flex-end;
+}
+
+.img-upload-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.img-thumbnail {
+    border-radius: 10px;
+    border: 2px solid #42a5f5;
+    cursor: pointer;
+    object-fit: cover;
+}
+
+#ImgPreview_1 {
+    width: 120px;
+    height: 140px;
+}
+
+#ImgPreview_2 {
+    width: 120px;
+    height: 60px;
+    object-fit: contain;
+    background: #fff;
+}
+
+.hidden-file-input {
+    display: none;
+}
+
+.parent-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.parent-group select {
+    flex: 0.6;
+}
+
+.parent-group input {
+    flex: 1.4;
+}
+
+.btn {
+    background: linear-gradient(135deg, #42a5f5, #5c6bc0);
+    border: none;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, #5c6bc0, #42a5f5);
+    transform: scale(1.02);
+}
+
+
+/* PDF upload panel */
+.pdf-upload-panel {
+    padding: 16px;
+    margin: 2px 0 22px;
+    border: 1px dashed #91b8f4;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #f4f8ff, #f8fbff);
+    text-align: center;
+}
+.pdf-upload-icon {
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 9px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #e2edff;
+    color: #2563eb;
+    font-size: 22px;
+}
+.pdf-upload-heading {
+    color: #1e3a8a;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+.pdf-upload-help {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+.pdf-upload-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(37, 99, 235, .2);
+    transition: transform .2s, box-shadow .2s;
+}
+.pdf-upload-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 16px rgba(37, 99, 235, .25);
+}
+.pdf-upload-btn:disabled {
+    opacity: .65;
+    cursor: wait;
+    transform: none;
+}
+.pdf-file-input { display: none; }
+.pdf-upload-status {
+    min-height: 18px;
+    margin-top: 10px;
+    color: #475569;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+.pdf-upload-status.success { color: #15803d; }
+.pdf-upload-status.error { color: #b91c1c; }
+.id-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+.id-label-row > label { margin-bottom: 6px; }
+.id-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 6px;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.id-option input {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+@media (max-width: 520px) {
+    .card-body { padding: 18px; }
+    .id-label-row { align-items: flex-start; flex-direction: column; gap: 0; }
+}
+
+/* উপরের PDF / ইমেজ অ্যাকশন */
+.pdf-upload-panel {
+    padding: 14px;
+    margin: 2px 0 22px;
+    border: 1px solid #dbe7f7;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #f7faff, #eef5ff);
+}
+.upload-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+.media-pick-btn {
+    min-width: 112px;
+    min-height: 74px;
+    padding: 11px 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    border: 1px solid #cbdaf0;
+    border-radius: 13px;
+    background: #fff;
+    color: #1e40af;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(30, 64, 175, .07);
+    transition: transform .18s, box-shadow .18s, border-color .18s;
+}
+.media-pick-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: #7ca5e8;
+    box-shadow: 0 7px 16px rgba(30, 64, 175, .13);
+}
+.media-pick-btn svg { width: 27px; height: 27px; }
+.media-pick-btn.image-later {
+    color: #64748b;
+    background: #f8fafc;
+    border-style: dashed;
+    cursor: not-allowed;
+    opacity: .78;
+}
+.media-pick-btn:disabled { cursor: not-allowed; }
+.pdf-upload-status {
+    min-height: 18px;
+    margin-top: 10px;
+    color: #475569;
+    font-size: 12px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+.pdf-upload-status.success { color: #15803d; }
+.pdf-upload-status.error { color: #b91c1c; }
+.pdf-upload-btn:disabled { opacity: .65; cursor: wait; }
+.pdf-file-input { display: none; }
+
+/* নিচের অ্যাকশন বার: স্ক্রল করলেও সবসময় স্ক্রিনের বটমে থাকবে */
+.form-actions {
+    position: fixed;
+    z-index: 1200;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: min(520px, 100vw);
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, .96);
+    border-top: 1px solid #dbe5f2;
+    box-shadow: 0 -8px 24px rgba(15, 35, 70, .12);
+    backdrop-filter: blur(12px);
+}
+.form-actions .btn { flex: 1 1 0; width: auto; min-width: 0; }
+.btn-reset { background: linear-gradient(135deg, #64748b, #475569); }
+.btn-reset:hover { background: linear-gradient(135deg, #475569, #334155); }
+
+/* পার্সপেক্টিভ ক্রপ এডিটর */
+.crop-modal[hidden], .image-modal[hidden] { display: none !important; }
+.crop-modal, .image-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: rgba(7, 16, 32, .76);
+}
+.crop-modal { z-index: 3100; }
+.image-modal { z-index: 3000; }
+.crop-dialog, .image-dialog {
+    width: min(940px, 100%);
+    max-height: 94vh;
+    overflow: auto;
+    padding: 20px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .38);
+}
+.crop-head, .image-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 5px;
+}
+.crop-dialog h3, .image-dialog h3 { margin: 0; color: #172554; font-size: 20px; }
+.crop-help, .image-help { margin: 0 0 14px; color: #64748b; font-size: 13px; line-height: 1.55; }
+.modal-close {
+    flex: 0 0 auto; width: 36px; height: 36px; border: 0; border-radius: 50%;
+    background: #eef2f8; color: #334155; font-size: 22px; cursor: pointer;
+}
+.crop-workspace { display: block; }
+.crop-stage-wrap {
+    position: relative; display: flex; justify-content: center; align-items: center; min-height: 170px;
+    padding: 16px; border-radius: 13px; background: #e8edf5; overflow: auto;
+}
+.crop-stage {
+    position: relative; flex: 0 0 auto; background: #111827; box-shadow: 0 2px 12px rgba(15, 23, 42, .2);
+    touch-action: none; user-select: none;
+}
+.crop-stage > img {
+    position: absolute; inset: 0 auto auto 0; display: block; max-width: none; max-height: none;
+    pointer-events: none; user-select: none; transform-origin: top left;
+}
+.crop-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: auto; }
+.crop-svg polygon { fill: rgba(37, 99, 235, .025); stroke: #fff; stroke-width: 2.2; vector-effect: non-scaling-stroke; pointer-events: visibleFill; cursor: move; }
+.crop-svg path { fill: #081326; fill-opacity: .46; fill-rule: evenodd; pointer-events: none; }
+.crop-handle {
+    position: absolute; z-index: 4; width: 22px; height: 22px; padding: 0;
+    border: 3px solid #1d4ed8; border-radius: 50%; background: #fff;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, .45); transform: translate(-50%, -50%);
+    touch-action: none; cursor: grab;
+}
+.crop-handle:active { cursor: grabbing; background: #dbeafe; }
+.crop-handle.edge { width: 15px; height: 15px; border: 2px solid #0f766e; }
+.zoom-float {
+    position: absolute; z-index: 9; width: 154px; padding: 6px; border: 1px solid #94a3b8;
+    border-radius: 10px; background: rgba(255,255,255,.97); box-shadow: 0 7px 22px rgba(15,23,42,.30);
+    display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none;
+}
+.zoom-float[hidden] { display: none !important; }
+#cropZoomCanvas { display: block; width: 140px; height: 94px; border-radius: 6px; background: #e2e8f0; }
+#cropZoomLabel { font-size: 10px; line-height: 1.2; color: #334155; text-align: center; white-space: nowrap; }
+.crop-adjustments { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.adjust-control { padding: 10px 11px; border: 1px solid #e0e7f0; border-radius: 11px; background: #f8fafc; }
+.adjust-control label { display: flex; justify-content: space-between; gap: 6px; margin: 0 0 5px; color: #334155; font-size: 12px; }
+.adjust-control output { color: #1d4ed8; font-weight: 700; }
+.adjust-control input { width: 100%; accent-color: #2563eb; margin: 0; }
+.crop-source-tools { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:0 0 12px; }
+.crop-source-tools span { color:#64748b; font-size:12px; }
+.crop-replace-btn { border:1px solid #bfd0e5; border-radius:999px; background:#eff6ff; color:#1d4ed8; padding:8px 14px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+.crop-replace-btn:hover { background:#dbeafe; }
+.crop-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.crop-actions button, .image-dialog button.action-btn {
+    min-width: 112px; border: 0; border-radius: 999px; padding: 10px 18px;
+    font: inherit; font-weight: 700; cursor: pointer;
+}
+.crop-cancel { color: #334155; background: #e8edf5; }
+.crop-apply { color: #fff; background: linear-gradient(135deg, #2563eb, #4f46e5); }
+
+/* ইমেজ নির্বাচন/ক্যাপচার পপআপ */
+.image-dialog { width: min(760px, 100%); }
+.media-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.media-slot { padding: 14px; border: 1px solid #dbe5f1; border-radius: 14px; background: #f8fafc; min-width: 0; }
+.media-slot h4 { margin: 0 0 10px; color: #1e3a8a; font-size: 15px; }
+.media-preview {
+    position: relative; display: grid; place-items: center; width: 100%; height: auto; aspect-ratio: 3.55 / 2.3;
+    max-height: 250px; overflow: hidden; border: 1px dashed #b8c7dc; border-radius: 10px; background: #e9eff7;
+    color: #64748b; font-size: 13px; text-align: center;
+}
+.media-preview img { width: 100%; height: 100%; object-fit: fill; display: block; }
+.media-preview img[hidden] { display: none; }
+.media-preview.scan-running::before {
+    content: "স্ক্যানিং চলছে"; position: absolute; z-index: 2; top: 7px; right: 7px;
+    padding: 3px 8px; border-radius: 999px; background: rgba(15, 23, 42, .72);
+    color: #fff; font-size: 10px; letter-spacing: .02em; pointer-events: none;
+}
+.media-preview.scan-running::after {
+    content: ""; position: absolute; left: 0; right: 0; top: -35%; height: 30%;
+    background: linear-gradient(180deg, transparent, rgba(34, 211, 238, .18), rgba(56, 189, 248, .55), rgba(34, 211, 238, .18), transparent);
+    border-bottom: 2px solid rgba(14, 165, 233, .95);
+    box-shadow: 0 5px 22px rgba(14, 165, 233, .25);
+    animation: scanSweep 2.1s linear infinite; pointer-events: none;
+}
+@keyframes scanSweep { from { top: -35%; } to { top: 110%; } }
+.media-slot-actions { display: flex; gap: 8px; margin-top: 10px; }
+.media-slot-actions button { flex: 1 1 0; min-width: 0 !important; padding: 9px 10px !important; font-size: 12px; }
+.media-pick { color: #fff; background: #2563eb; }
+.media-camera { color: #1e40af; background: #e3edff; }
+.media-file-input { display: none; }
+.image-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+.image-modal-status { flex: 1 1 220px; color: #64748b; font-size: 12px; }
+.image-fill { color: #fff; background: linear-gradient(135deg, #0f766e, #0d9488); }
+@media (max-width: 640px) {
+    .crop-dialog, .image-dialog { padding: 14px; }
+    .crop-workspace { display: block; }
+    .crop-adjustments { grid-template-columns: 1fr 1fr; }
+    .media-slots { grid-template-columns: 1fr; }
+    .media-preview { max-height: none; }
+}
+@media (max-width: 380px) {
+    .form-actions { padding-left: 10px; padding-right: 10px; gap: 8px; }
+    .form-actions .btn { padding: 11px 8px; font-size: 14px; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+
+<div class="card">
+<div class="card-body">
+<h2>NID Form</h2>
+
+<div class="pdf-upload-panel" aria-label="তথ্য ও ছবি যুক্ত করুন">
+    <input type="file" id="pdfFileInput" class="pdf-file-input" accept="application/pdf,.pdf">
+    <div class="upload-actions">
+        <button type="button" class="media-pick-btn" id="pdfUploadButton" aria-label="PDF নির্বাচন করুন">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M7 2.5h12l7 7V29a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 6 29V4a1.5 1.5 0 0 1 1-1.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M19 2.8V10h7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M9 17.2h14M9 21.5h14M9 25.8h9" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>PDF</span>
+        </button>
+        <button type="button" class="media-pick-btn" id="imageUploadButton" aria-label="ইমেজ নির্বাচন বা ক্যাপচার করুন" title="ইমেজ নির্বাচন বা ক্যাপচার করুন">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="26" height="24" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="11" cy="12" r="2.6" stroke="currentColor" stroke-width="1.8"/>
+                <path d="m5 24 7-7 5 5 4-4 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>ইমেজ</span>
+        </button>
+    </div>
+    <div id="pdfUploadStatus" class="pdf-upload-status" role="status" aria-live="polite"></div>
+</div>
+
+<form method="POST" action="javascript:void(0)" id="nidBN" enctype="multipart/form-data">
+
+<label>ছবি এবং সিগনেচার</label>
+<div class="img-box">
+    <div class="img-upload-container">
+        <img id="ImgPreview_1" class="img-thumbnail" src="useric.jpg" alt="ইউজার ছবি" role="button" tabindex="0" aria-label="ছবি সম্পাদনা করুন">
+        <input type="file" id="Img_1" name="imageUrl1" onchange="validateImage(1)" class="hidden-file-input">
+    </div>
+    <div class="img-upload-container">
+        <img id="ImgPreview_2" class="img-thumbnail" src="Signic.png" alt="সিগনেচার" role="button" tabindex="0" aria-label="সিগনেচার সম্পাদনা করুন">
+        <input type="file" id="Img_2" name="imageUrl2" accept="image/jpeg,image/png,image/gif,image/webp" onchange="handleSignatureImageSelection()" class="hidden-file-input">
+    </div>
+</div>
+
+<label>নামঃ (বাংলা)</label>
+<input type="text" name="nameBangla" id="nameBangla">
+
+<label>নামঃ (ইংরেজী)</label>
+<input type="text" name="nameEnglish" id="nameEnglish">
+
+<div class="id-label-row">
+    <label for="nid">আইডি নাম্বারঃ</label>
+    <label class="id-option" for="usePin17">
+        <input type="checkbox" id="usePin17">
+        17 Digit (PIN)
+    </label>
+</div>
+<input type="text" name="nid" id="nid" inputmode="numeric" autocomplete="off">
+
+<label>পিতার/স্বামীর নামঃ</label>
+<div class="parent-group">
+    <select name="parentOrHusband" id="parentOrHusband">
+        <option value="পিতা" selected>পিতা</option>
+        <option value="স্বামী">স্বামী</option>
+    </select>
+    <input type="text" name="parentHusbandName" id="parentHusbandName" placeholder="নাম লিখুন">
+</div>
+
+<label>মাতার নামঃ</label>
+<input type="text" name="motherName" id="motherName">
+
+<label for="dob">জন্ম তারিখঃ</label>
+<div class="dob-field">
+    <input type="text" id="dob" name="dob" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="dd/mm/yyyy">
+    <button type="button" class="dob-calendar-btn" id="dobCalendarButton" aria-label="ক্যালেন্ডার থেকে জন্মতারিখ নির্বাচন করুন" title="ক্যালেন্ডার থেকে তারিখ নির্বাচন করুন">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4M3 9.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7.5 13h2M14.5 13h2M7.5 17h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+</div>
+<input type="date" id="dobCalendarInput" tabindex="-1" aria-hidden="true">
+
+<label>জন্ম স্থানঃ</label>
+<input type="text" name="birthPlace" id="birthPlace" list="districts">
+<datalist id="districts">
+    <option value="ঢাকা">
+    <option value="গাজীপুর">
+    <option value="নারায়ণগঞ্জ">
+    <option value="মুন্সিগঞ্জ">
+    <option value="মানিকগঞ্জ">
+    <option value="কিশোরগঞ্জ">
+    <option value="টাঙ্গাইল">
+    <option value="ময়মনসিংহ">
+    <option value="শেরপুর">
+    <option value="জামালপুর">
+    <option value="নেত্রকোণা">
+    <option value="চট্টগ্রাম">
+    <option value="কক্সবাজার">
+    <option value="খাগড়াছড়ি">
+    <option value="রাঙ্গামাটি">
+    <option value="বান্দরবান">
+    <option value="ফেনী">
+    <option value="নোয়াখালী">
+    <option value="লক্ষ্মীপুর">
+    <option value="চাঁদপুর">
+    <option value="কুমিল্লা">
+    <option value="ব্রাহ্মণবাড়িয়া">
+    <option value="সিলেট">
+    <option value="মৌলভীবাজার">
+    <option value="হবিগঞ্জ">
+    <option value="সুনামগঞ্জ">
+    <option value="খুলনা">
+    <option value="বাগেরহাট">
+    <option value="সাতক্ষীরা">
+    <option value="যশোর">
+    <option value="মাগুরা">
+    <option value="ঝিনাইদহ">
+    <option value="কুষ্টিয়া">
+    <option value="চুয়াডাঙ্গা">
+    <option value="মেহেরপুর">
+    <option value="রাজশাহী">
+    <option value="চাঁপাইনবাবগঞ্জ">
+    <option value="নওগাঁ">
+    <option value="জয়পুরহাট">
+    <option value="বগুড়া">
+    <option value="পাবনা">
+    <option value="সিরাজগঞ্জ">
+    <option value="রংপুর">
+    <option value="গাইবান্ধা">
+    <option value="কুড়িগ্রাম">
+    <option value="লালমনিরহাট">
+    <option value="নীলফামারী">
+    <option value="দিনাজপুর">
+    <option value="ঠাকুরগাঁও">
+    <option value="পঞ্চগড়">
+    <option value="বরিশাল">
+    <option value="পটুয়াখালী">
+    <option value="ভোলা">
+    <option value="ঝালকাঠি">
+    <option value="পিরোজপুর">
+    <option value="বরগুনা">
+</datalist>
+
+<label>রক্তের গ্রুপঃ</label>
+<select name="bloodGroup" id="bloodGroup">
+    <option value="" selected>--নির্বাচন করুন--</option>
+    <option value="A+">A+</option>
+    <option value="A-">A-</option>
+    <option value="B+">B+</option>
+    <option value="B-">B-</option>
+    <option value="O+">O+</option>
+    <option value="O-">O-</option>
+    <option value="AB+">AB+</option>
+    <option value="AB-">AB-</option>
+</select>
+
+<label>প্রদানের তারিখঃ</label>
+<input type="text" id="DateofIssue" name="DateofIssue">
+
+<label>ঠিকানাঃ</label>
+<textarea name="fulladdress" id="fulladdress" rows="3"></textarea>
+
+</form>
+</div>
+</div>
+
+<div class="form-actions">
+    <button type="submit" form="nidBN" class="btn">Make ID Card</button>
+    <button type="button" class="btn btn-reset" id="resetFormButton">Reset Form</button>
+</div>
+
+<div class="crop-modal" id="signatureCropModal" hidden role="dialog" aria-modal="true" aria-labelledby="cropTitle">
+    <div class="crop-dialog">
+        <div class="crop-head">
+            <h3 id="cropTitle">সিগনেচার ছবি পার্সপেক্টিভ ক্রপ</h3>
+            <button type="button" class="modal-close" id="cropCloseButton" aria-label="বন্ধ করুন">×</button>
+        </div>
+        <p class="crop-help">শুরুতে পুরো ছবিটিই ক্রপ ফ্রেমের মধ্যে থাকবে। চারটি কোণা আলাদাভাবে টেনে পার্সপেক্টিভ ঠিক করুন; পাশের মাঝের হ্যান্ডেল টানলে সেই পাশের দুই কোণা একসঙ্গে নড়বে। যে কোণাটি ধরবেন, সেই কোণার কাছেই জুম প্রিভিউ চলমানভাবে দেখা যাবে।</p>
+        <div class="crop-source-tools">
+            <span id="cropSourceLabel">বর্তমান ছবি সম্পাদনা করছেন</span>
+            <button type="button" class="crop-replace-btn" id="cropReplaceButton">নতুন ছবি বাছাই / প্রতিস্থাপন</button>
+            <input type="file" id="cropReplaceInput" accept="image/jpeg,image/png,image/gif,image/webp" hidden>
+        </div>
+        <div class="crop-workspace">
+            <div class="crop-stage-wrap">
+                <div class="crop-stage" id="cropStage">
+                    <img id="cropSourceImage" alt="ক্রপ করার সম্পূর্ণ ছবি">
+                    <svg class="crop-svg" id="cropSvg" aria-hidden="true">
+                        <path id="cropShadePath"></path>
+                        <polygon id="cropPolygon"></polygon>
+                    </svg>
+                    <button type="button" class="crop-handle corner" data-corner="0" aria-label="উপরের বাম কোণা"></button>
+                    <button type="button" class="crop-handle corner" data-corner="1" aria-label="উপরের ডান কোণা"></button>
+                    <button type="button" class="crop-handle corner" data-corner="2" aria-label="নিচের ডান কোণা"></button>
+                    <button type="button" class="crop-handle corner" data-corner="3" aria-label="নিচের বাম কোণা"></button>
+                    <button type="button" class="crop-handle edge" data-edge="0" aria-label="উপরের পাশ সরান"></button>
+                    <button type="button" class="crop-handle edge" data-edge="1" aria-label="ডান পাশ সরান"></button>
+                    <button type="button" class="crop-handle edge" data-edge="2" aria-label="নিচের পাশ সরান"></button>
+                    <button type="button" class="crop-handle edge" data-edge="3" aria-label="বাম পাশ সরান"></button>
+                </div>
+                <div class="zoom-float" id="cropZoomFloat" hidden aria-hidden="true">
+                    <canvas id="cropZoomCanvas" width="300" height="200"></canvas>
+                    <span id="cropZoomLabel">কোণার জুম</span>
+                </div>
+            </div>
+        </div>
+        <div class="crop-adjustments">
+            <div class="adjust-control"><label for="cropBrightness">আলো <output id="cropBrightnessValue">100</output></label><input id="cropBrightness" type="range" min="40" max="180" value="100"></div>
+            <div class="adjust-control"><label for="cropBlack">কালো <output id="cropBlackValue">50</output></label><input id="cropBlack" type="range" min="0" max="100" value="50"></div>
+            <div class="adjust-control"><label for="cropSaturation">সিচুরেশন <output id="cropSaturationValue">100</output></label><input id="cropSaturation" type="range" min="0" max="200" value="100"></div>
+            <div class="adjust-control"><label for="cropLevels">লেভেল / ক্লিয়ার <output id="cropLevelsValue">0</output> <small>(সর্বোচ্চ ৩০০)</small></label><input id="cropLevels" type="range" min="0" max="300" step="1" value="0"></div>
+        </div>
+        <div class="crop-actions">
+            <button type="button" class="crop-cancel" id="cropCancelButton">বাতিল</button>
+            <button type="button" class="crop-apply" id="cropApplyButton">ক্রপ বসান</button>
+        </div>
+    </div>
+</div>
+
+<div class="image-modal" id="imageImportModal" hidden role="dialog" aria-modal="true" aria-labelledby="imageImportTitle">
+    <div class="image-dialog">
+        <div class="image-head">
+            <h3 id="imageImportTitle">ইমেজ নির্বাচন / ক্যাপচার</h3>
+            <button type="button" class="modal-close" id="imageModalClose" aria-label="বন্ধ করুন">×</button>
+        </div>
+        <p class="image-help">দুটি ছবির জায়গাই ব্যবহার করা যাবে, তবে একটি ছবি দিলেও চলবে। ছবি নির্বাচন করলে পার্সপেক্টিভ ক্রপ এডিটর খুলবে; ক্রপ শেষ হলে প্রিভিউতে স্ক্যানিং অ্যানিমেশন দেখা যাবে।</p>
+        <div class="media-slots">
+            <section class="media-slot">
+                <h4>ছবি ১</h4>
+                <div class="media-preview" id="mediaPreviewWrap1"><span id="mediaPlaceholder1">এখনো কোনো ছবি নির্বাচন করা হয়নি</span><img id="mediaPreview1" alt="ছবি ১ প্রিভিউ" hidden></div>
+                <div class="media-slot-actions">
+                    <button type="button" class="action-btn media-pick" id="mediaPick1">ছবি বাছাই</button>
+                    <button type="button" class="action-btn media-camera" id="mediaCamera1">ক্যামেরা</button>
+                </div>
+                <input class="media-file-input" type="file" id="mediaFile1" accept="image/*">
+                <input class="media-file-input" type="file" id="mediaCameraFile1" accept="image/*" capture="environment">
+            </section>
+            <section class="media-slot">
+                <h4>ছবি ২</h4>
+                <div class="media-preview" id="mediaPreviewWrap2"><span id="mediaPlaceholder2">এখনো কোনো ছবি নির্বাচন করা হয়নি</span><img id="mediaPreview2" alt="ছবি ২ প্রিভিউ" hidden></div>
+                <div class="media-slot-actions">
+                    <button type="button" class="action-btn media-pick" id="mediaPick2">ছবি বাছাই</button>
+                    <button type="button" class="action-btn media-camera" id="mediaCamera2">ক্যামেরা</button>
+                </div>
+                <input class="media-file-input" type="file" id="mediaFile2" accept="image/*">
+                <input class="media-file-input" type="file" id="mediaCameraFile2" accept="image/*" capture="environment">
+            </section>
+        </div>
+        <div class="image-footer">
+            <span class="image-modal-status" id="imageModalStatus">ছবি ক্রপ করে প্রিভিউ প্রস্তুত করুন।</span>
+            <button type="button" class="action-btn image-fill" id="fillImageInfoButton">তথ্য পূরণ করুন</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ইমেজ প্রিভিউ
+function validateImage(id) {
+    const input = document.getElementById(`Img_${id}`);
+    const preview = document.getElementById(`ImgPreview_${id}`);
+    const file = input.files[0];
+    if (file) {
+        const validImageTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+        if (validImageTypes.includes(file.type)) {
+            const reader = new FileReader();
+            reader.onload = e => {
+                preview.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        } else {
+            input.value = '';
+            preview.src = id === 1 ? 'useric.jpg' : 'Signic.png';
+            alert('দয়া করে JPEG/PNG/GIF/WEBP ফাইল দিন');
+        }
+    }
+}
+
+// সিগনেচার ও অতিরিক্ত ইমেজের জন্য পার্সপেক্টিভ ক্রপ এডিটর
+const cropModal = document.getElementById('signatureCropModal');
+const cropStage = document.getElementById('cropStage');
+const cropSourceImage = document.getElementById('cropSourceImage');
+const cropPolygon = document.getElementById('cropPolygon');
+const cropShadePath = document.getElementById('cropShadePath');
+const cropZoomCanvas = document.getElementById('cropZoomCanvas');
+const cropZoomContext = cropZoomCanvas.getContext('2d');
+const cropZoomFloat = document.getElementById('cropZoomFloat');
+const imageImportModal = document.getElementById('imageImportModal');
+let cropImageUrl = null;
+let cropView = { width: 0, height: 0 };
+let cropQuad = [];
+let cropDrag = null;
+let cropTarget = { type: 'signature', slot: 0, inputId: 'Img_2' };
+let activeZoomCorner = 0;
+let mediaCroppedImages = { 1: '', 2: '' };
+
+function clampCrop(value, min, max) { return Math.max(min, Math.min(max, value)); }
+function cropCross(a, b, c) { return (b.x-a.x)*(c.y-b.y) - (b.y-a.y)*(c.x-b.x); }
+function isValidCropQuad(points) {
+    if (!points || points.length !== 4) return false;
+    const crosses = points.map((p, i) => cropCross(p, points[(i+1)%4], points[(i+2)%4]));
+    if (!(crosses.every(v => v > 0) || crosses.every(v => v < 0))) return false;
+    let area = 0;
+    for (let i=0; i<4; i++) area += points[i].x*points[(i+1)%4].y - points[(i+1)%4].x*points[i].y;
+    return Math.abs(area) > 80;
+}
+function drawCropSelection() {
+    if (!cropQuad.length) return;
+    const pts = cropQuad.map(p => `${p.x},${p.y}`).join(' ');
+    cropPolygon.setAttribute('points', pts);
+    cropShadePath.setAttribute('d', `M0 0 H${cropView.width} V${cropView.height} H0 Z M${cropQuad.map(p => `${p.x} ${p.y}`).join(' L')} Z`);
+    cropStage.querySelectorAll('[data-corner]').forEach(el => {
+        const p = cropQuad[Number(el.dataset.corner)];
+        el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
+    });
+    cropStage.querySelectorAll('[data-edge]').forEach(el => {
+        const i = Number(el.dataset.edge), a = cropQuad[i], b = cropQuad[(i+1)%4];
+        el.style.left = ((a.x+b.x)/2) + 'px'; el.style.top = ((a.y+b.y)/2) + 'px';
+    });
+}
+function resetCropAdjustments() {
+    [['cropBrightness',100],['cropBlack',50],['cropSaturation',100],['cropLevels',0]].forEach(([id,v]) => {
+        const el = document.getElementById(id); el.value = v;
+        document.getElementById(id+'Value').value = v;
+    });
+    updateCropImageFilter();
+}
+function getCropAdjustmentSettings() {
+    const brightness = Number(document.getElementById('cropBrightness').value) / 100;
+    const black = Number(document.getElementById('cropBlack').value);
+    const saturation = Number(document.getElementById('cropSaturation').value) / 100;
+    const level = Number(document.getElementById('cropLevels').value) / 100;
+    const blackShift = (black - 50) / 50;
+    return {
+        brightness: brightness * (1 - blackShift * 0.08),
+        // Level-এর লাইভ প্রিভিউও এখন আগের চেয়ে বেশি শক্তিশালী, তবে অতিরিক্ত ক্লিপিং সীমিত।
+        contrast: clampCrop(1 + blackShift * 0.38 + level * 0.60, 0.35, 2.8),
+        saturation,
+        level
+    };
+}
+function updateCropImageFilter() {
+    const a = getCropAdjustmentSettings();
+    // এডিটরের লাইভ প্রিভিউ এবং চূড়ান্ত এক্সপোর্ট একই সেটিং ব্যবহার করে।
+    cropSourceImage.style.filter = `brightness(${a.brightness}) contrast(${a.contrast}) saturate(${a.saturation})`;
+}
+['cropBrightness','cropBlack','cropSaturation','cropLevels'].forEach(id => {
+    document.getElementById(id).addEventListener('input', event => {
+        document.getElementById(id+'Value').value = event.target.value;
+        updateCropImageFilter();
+        if (!cropZoomFloat.hidden && cropQuad[activeZoomCorner]) {
+            drawCropZoom(cropQuad[activeZoomCorner],['উপরের বাম','উপরের ডান','নিচের ডান','নিচের বাম'][activeZoomCorner]+' কোণা',activeZoomCorner);
+        }
+    });
+});
+function drawCropZoom(point, label, cornerIndex) {
+    const canvas = cropZoomCanvas, ctx = cropZoomContext;
+    const w = canvas.width, h = canvas.height;
+    cropZoomFloat.hidden = false;
+    ctx.clearRect(0,0,w,h); ctx.fillStyle = '#dbe4ef'; ctx.fillRect(0,0,w,h);
+    if (!cropSourceImage.naturalWidth || !point) return;
+    const sx = point.x / cropView.width * cropSourceImage.naturalWidth;
+    const sy = point.y / cropView.height * cropSourceImage.naturalHeight;
+    const spanX = Math.min(cropSourceImage.naturalWidth, 92);
+    const spanY = Math.min(cropSourceImage.naturalHeight, 62);
+    const left = sx - spanX/2, top = sy - spanY/2;
+    const validL = Math.max(0,left), validT = Math.max(0,top);
+    const validR = Math.min(cropSourceImage.naturalWidth,left+spanX);
+    const validB = Math.min(cropSourceImage.naturalHeight,top+spanY);
+    ctx.save();
+    const a = getCropAdjustmentSettings();
+    ctx.filter = `brightness(${a.brightness}) contrast(${a.contrast}) saturate(${a.saturation})`;
+    if (validR>validL && validB>validT) {
+        const dx=(validL-left)/spanX*w, dy=(validT-top)/spanY*h;
+        const dw=(validR-validL)/spanX*w, dh=(validB-validT)/spanY*h;
+        ctx.drawImage(cropSourceImage, validL, validT, validR-validL, validB-validT, dx, dy, dw, dh);
+    }
+    ctx.restore();
+    ctx.strokeStyle='#ef4444'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(w/2-18,h/2); ctx.lineTo(w/2+18,h/2); ctx.moveTo(w/2,h/2-18); ctx.lineTo(w/2,h/2+18); ctx.stroke();
+    ctx.strokeStyle='rgba(255,255,255,.95)'; ctx.lineWidth=1.5; ctx.strokeRect(w/2-2,h/2-2,4,4);
+    document.getElementById('cropZoomLabel').textContent = label || 'কোণার জুম';
+
+    // জুম বক্সটি আলাদা প্যানেলে নয়, সক্রিয় কোণার সঙ্গেই ছবির উপর চলবে।
+    const boxW = 154, boxH = 128, gap = 12;
+    const stageRect = cropStage.getBoundingClientRect();
+    const wrapRect = cropStage.parentElement.getBoundingClientRect();
+    const anchorX = stageRect.left - wrapRect.left + point.x;
+    const anchorY = stageRect.top - wrapRect.top + point.y;
+    const availableW = cropStage.parentElement.clientWidth;
+    const availableH = cropStage.parentElement.clientHeight;
+    let x = anchorX + gap, y = anchorY + gap;
+    if (x + boxW > availableW - 4) x = anchorX - boxW - gap;
+    if (y + boxH > availableH - 4) y = anchorY - boxH - gap;
+    x = clampCrop(x, 4, Math.max(4, availableW - boxW - 4));
+    y = clampCrop(y, 4, Math.max(4, availableH - boxH - 4));
+    cropZoomFloat.style.left = x + 'px';
+    cropZoomFloat.style.top = y + 'px';
+}
+
+function closeSignatureCropEditor() {
+    cropModal.hidden = true;
+    cropZoomFloat.hidden = true;
+    cropDrag = null;
+    cropSourceImage.removeAttribute('src');
+    cropSourceImage.style.filter = 'none';
+    if (cropImageUrl) { URL.revokeObjectURL(cropImageUrl); cropImageUrl = null; }
+    if (cropTarget.inputId) { const input=document.getElementById(cropTarget.inputId); if(input) input.value=''; }
+}
+function openPerspectiveCropEditor(source, target) {
+    if (!source) return;
+    if (cropImageUrl) { URL.revokeObjectURL(cropImageUrl); cropImageUrl = null; }
+    cropTarget = target || { type:'signature', slot:0, inputId:null };
+    if (source instanceof Blob) {
+        if (!/^image\//i.test(source.type || '')) { alert('দয়া করে একটি ছবি নির্বাচন করুন।'); return; }
+        cropImageUrl = URL.createObjectURL(source);
+    } else if (typeof source === 'string') {
+        // Existing preview may be a data URL or a same-folder image path.
+    } else {
+        alert('ছবিটি খোলা যায়নি। আবার নির্বাচন করুন।');
+        return;
+    }
+    cropModal.hidden=false;
+    document.getElementById('cropSourceLabel').textContent='ছবি লোড হচ্ছে…';
+    cropSourceImage.onload = () => {
+        const naturalW=cropSourceImage.naturalWidth, naturalH=cropSourceImage.naturalHeight;
+        const maxW=Math.max(220,Math.min(640,window.innerWidth-72));
+        const maxH=Math.max(160,Math.min(430,window.innerHeight*.43));
+        const scale=Math.min(maxW/naturalW,maxH/naturalH,1);
+        const displayW=Math.max(1,Math.round(naturalW*scale));
+        const displayH=Math.max(1,Math.round(naturalH*scale));
+        cropView={width:displayW,height:displayH};
+        cropStage.style.width=displayW+'px'; cropStage.style.height=displayH+'px';
+        cropSourceImage.style.width=displayW+'px'; cropSourceImage.style.height=displayH+'px';
+        // Media picker gets a 3.55:2.3 initial crop. Main photo/signature editing starts with the whole image.
+        if (cropTarget.type === 'media') {
+            const targetRatio = 3.55 / 2.3;
+            let qW = displayW, qH = displayH;
+            if (qW / qH > targetRatio) qW = qH * targetRatio;
+            else qH = qW / targetRatio;
+            const ox = (displayW - qW) / 2, oy = (displayH - qH) / 2;
+            cropQuad=[{x:ox,y:oy},{x:ox+qW,y:oy},{x:ox+qW,y:oy+qH},{x:ox,y:oy+qH}];
+        } else {
+            cropQuad=[{x:0,y:0},{x:displayW,y:0},{x:displayW,y:displayH},{x:0,y:displayH}];
+        }
+        resetCropAdjustments(); drawCropSelection();
+        cropZoomFloat.hidden = true;
+        const title = cropTarget.type==='signature' ? 'সিগনেচার ছবি সম্পাদনা / ক্রপ'
+            : cropTarget.type==='form-photo' ? 'ব্যক্তির ছবি সম্পাদনা / ক্রপ'
+            : `ছবি ${cropTarget.slot} পার্সপেক্টিভ ক্রপ`;
+        document.getElementById('cropTitle').textContent = title;
+        document.getElementById('cropSourceLabel').textContent = cropTarget.type==='signature'
+            ? 'বর্তমান সিগনেচার সম্পাদনা করছেন' : cropTarget.type==='form-photo'
+                ? 'বর্তমান ব্যক্তির ছবি সম্পাদনা করছেন' : 'ছবি সম্পাদনা করছেন';
+        cropModal.hidden=false;
+    };
+    cropSourceImage.onerror=()=>{
+        document.getElementById('cropSourceLabel').textContent='ছবিটি লোড হয়নি — নতুন ছবি বেছে নিন।';
+        alert('বর্তমান ছবিটি খোলা যায়নি। “নতুন ছবি বাছাই / প্রতিস্থাপন” ব্যবহার করুন।');
+    };
+    // src assignment must happen after handlers are installed.
+    cropSourceImage.src = source instanceof Blob ? cropImageUrl : source;
+}
+
+function openFormImageEditor(id) {
+    const img = document.getElementById(`ImgPreview_${id}`);
+    const isPhoto = id === 1;
+    const target = { type: isPhoto ? 'form-photo' : 'signature', slot: 0, inputId: null };
+    openPerspectiveCropEditor(img.currentSrc || img.src, target);
+}
+
+document.getElementById('ImgPreview_1').addEventListener('click',()=>openFormImageEditor(1));
+document.getElementById('ImgPreview_2').addEventListener('click',()=>openFormImageEditor(2));
+[1,2].forEach(id=>document.getElementById(`ImgPreview_${id}`).addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();openFormImageEditor(id);}
+}));
+
+document.getElementById('cropReplaceButton').addEventListener('click',()=>document.getElementById('cropReplaceInput').click());
+document.getElementById('cropReplaceInput').addEventListener('change',event=>{
+    const file=event.target.files&&event.target.files[0];
+    if(file) openPerspectiveCropEditor(file,{...cropTarget,inputId:null});
+    event.target.value='';
+});
+
+function handleSignatureImageSelection() {
+    const input=document.getElementById('Img_2'), file=input.files && input.files[0];
+    if (file) openPerspectiveCropEditor(file,{type:'signature',slot:0,inputId:'Img_2'});
+}
+function pointerToCropPoint(event) {
+    const rect=cropStage.getBoundingClientRect();
+    return {x:clampCrop(event.clientX-rect.left,0,cropView.width),y:clampCrop(event.clientY-rect.top,0,cropView.height)};
+}
+cropStage.addEventListener('pointerdown', event => {
+    if (cropModal.hidden) return;
+    const cornerEl=event.target.closest('[data-corner]');
+    const edgeEl=event.target.closest('[data-edge]');
+    const polygonHit=event.target===cropPolygon;
+    if (!cornerEl && !edgeEl && !polygonHit) return;
+    event.preventDefault();
+    let type='move', index=-1;
+    if (cornerEl) { type='corner'; index=Number(cornerEl.dataset.corner); activeZoomCorner=index; }
+    else if (edgeEl) { type='edge'; index=Number(edgeEl.dataset.edge); cropZoomFloat.hidden = true; }
+    else cropZoomFloat.hidden = true;
+    cropDrag={type,index,start:pointerToCropPoint(event),quad:cropQuad.map(p=>({...p}))};
+    cropStage.setPointerCapture(event.pointerId);
+    if(type==='corner') drawCropZoom(cropQuad[index],['উপরের বাম','উপরের ডান','নিচের ডান','নিচের বাম'][index]+' কোণা',index);
+});
+cropStage.addEventListener('pointermove', event => {
+    if (!cropDrag) return;
+    event.preventDefault();
+    const point=pointerToCropPoint(event), dx=point.x-cropDrag.start.x, dy=point.y-cropDrag.start.y;
+    const next=cropDrag.quad.map(p=>({...p}));
+    if(cropDrag.type==='corner') {
+        next[cropDrag.index]={x:clampCrop(next[cropDrag.index].x+dx,0,cropView.width),y:clampCrop(next[cropDrag.index].y+dy,0,cropView.height)};
+    } else if(cropDrag.type==='edge') {
+        const i=cropDrag.index,j=(i+1)%4;
+        let minX=Math.min(next[i].x,next[j].x), maxX=Math.max(next[i].x,next[j].x);
+        let minY=Math.min(next[i].y,next[j].y), maxY=Math.max(next[i].y,next[j].y);
+        const allowedDx=clampCrop(dx,-minX,cropView.width-maxX);
+        const allowedDy=clampCrop(dy,-minY,cropView.height-maxY);
+        [i,j].forEach(k=>{next[k].x+=allowedDx;next[k].y+=allowedDy;});
+    } else {
+        const minX=Math.min(...next.map(p=>p.x)),maxX=Math.max(...next.map(p=>p.x));
+        const minY=Math.min(...next.map(p=>p.y)),maxY=Math.max(...next.map(p=>p.y));
+        const moveX=clampCrop(dx,-minX,cropView.width-maxX),moveY=clampCrop(dy,-minY,cropView.height-maxY);
+        next.forEach(p=>{p.x+=moveX;p.y+=moveY;});
+    }
+    if(isValidCropQuad(next)) cropQuad=next;
+    drawCropSelection();
+    if(cropDrag.type==='corner') drawCropZoom(cropQuad[cropDrag.index],['উপরের বাম','উপরের ডান','নিচের ডান','নিচের বাম'][cropDrag.index]+' কোণা',cropDrag.index);
+});
+function stopCropDrag(event){cropDrag=null;if(event && cropStage.hasPointerCapture && cropStage.hasPointerCapture(event.pointerId))cropStage.releasePointerCapture(event.pointerId);}
+cropStage.addEventListener('pointerup',stopCropDrag); cropStage.addEventListener('pointercancel',stopCropDrag);
+
+function mapUnitSquareToQuad(quad,u,v) {
+    const [p0,p1,p2,p3]=quad;
+    const dx1=p1.x-p2.x, dx2=p3.x-p2.x, dx3=p0.x-p1.x+p2.x-p3.x;
+    const dy1=p1.y-p2.y, dy2=p3.y-p2.y, dy3=p0.y-p1.y+p2.y-p3.y;
+    const denom=dx1*dy2-dx2*dy1;
+    let g=0,h=0;
+    if(Math.abs(dx3)+Math.abs(dy3)>1e-6 && Math.abs(denom)>1e-8){g=(dx3*dy2-dx2*dy3)/denom;h=(dx1*dy3-dx3*dy1)/denom;}
+    const div=1+g*u+h*v;
+    if(Math.abs(div)<1e-8) return {x:0,y:0};
+    const ax=p1.x-p0.x+g*p1.x, bx=p3.x-p0.x+h*p3.x;
+    const ay=p1.y-p0.y+g*p1.y, by=p3.y-p0.y+h*p3.y;
+    return {x:(ax*u+bx*v+p0.x)/div,y:(ay*u+by*v+p0.y)/div};
+}
+function drawWarpTriangle(ctx, image, src, dst) {
+    const [s0,s1,s2]=src,[d0,d1,d2]=dst;
+    const den=(s1.x-s0.x)*(s2.y-s0.y)-(s2.x-s0.x)*(s1.y-s0.y);
+    if(Math.abs(den)<1e-8) return;
+    const a=((d1.x-d0.x)*(s2.y-s0.y)-(d2.x-d0.x)*(s1.y-s0.y))/den;
+    const c=((s1.x-s0.x)*(d2.x-d0.x)-(s2.x-s0.x)*(d1.x-d0.x))/den;
+    const b=((d1.y-d0.y)*(s2.y-s0.y)-(d2.y-d0.y)*(s1.y-s0.y))/den;
+    const d=((s1.x-s0.x)*(d2.y-d0.y)-(s2.x-s0.x)*(d1.y-d0.y))/den;
+    const e=d0.x-a*s0.x-c*s0.y, f=d0.y-b*s0.x-d*s0.y;
+
+    // পাশের mesh triangle-এর anti-aliasing gap যেন সাদা/স্বচ্ছ দাগ না তৈরি করে,
+    // তাই clipping boundary সামান্য বাড়িয়ে overlap করা হচ্ছে।
+    const cx=(d0.x+d1.x+d2.x)/3, cy=(d0.y+d1.y+d2.y)/3;
+    const overlap=0.8;
+    const expand=p=>{
+        const dx=p.x-cx, dy=p.y-cy, len=Math.hypot(dx,dy)||1;
+        return {x:p.x+dx/len*overlap,y:p.y+dy/len*overlap};
+    };
+    const q0=expand(d0), q1=expand(d1), q2=expand(d2);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(q0.x,q0.y);
+    ctx.lineTo(q1.x,q1.y);
+    ctx.lineTo(q2.x,q2.y);
+    ctx.closePath();
+    ctx.clip();
+    ctx.setTransform(a,b,c,d,e,f);
+    ctx.drawImage(image,0,0);
+    ctx.restore();
+}
+function applyCropAdjustments(sourceCanvas) {
+    // Perspective warp-এর পরে একটি নতুন canvas-এ adjustment bake করা হয়।
+    // তাই editor বন্ধ হলেও preview / download-এ সব পরিবর্তন স্থায়ী থাকে।
+    const a = getCropAdjustmentSettings();
+    const canvas = document.createElement('canvas');
+    canvas.width = sourceCanvas.width;
+    canvas.height = sourceCanvas.height;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+    // Brightness, black depth/contrast এবং saturation সরাসরি পিক্সেলে প্রয়োগ।
+    ctx.filter = `brightness(${a.brightness}) contrast(${a.contrast}) saturate(${a.saturation})`;
+    ctx.drawImage(sourceCanvas, 0, 0);
+    ctx.filter = 'none';
+
+    if (a.level > 0) {
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const data = imageData.data;
+        const total = canvas.width * canvas.height;
+        const histogram = new Uint32Array(256);
+        for (let i = 0; i < data.length; i += 4) {
+            const lum = Math.round(0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]);
+            histogram[lum]++;
+        }
+        const percentile = p => {
+            const target = Math.max(1, Math.floor(total * p));
+            let sum = 0;
+            for (let i = 0; i < 256; i++) { sum += histogram[i]; if (sum >= target) return i; }
+            return 255;
+        };
+        // Level বাড়ার সঙ্গে black/white point আরও দৃঢ়ভাবে সেট হয়;
+        // ফলে হলদে/ধূসর কাগজ পরিষ্কার এবং লেখা আরও গাঢ় হয়।
+        const clipTail = 0.012 + Math.min(0.045, a.level * 0.015);
+        const low = percentile(clipTail);
+        const high = percentile(1 - clipTail);
+        // আগের সর্বোচ্চ (১০০) স্তরেও আগের চেয়ে শক্তিশালী, এখন ৩০০ পর্যন্ত অতিরিক্ত রেঞ্জ।
+        const amount = Math.min(2.0, a.level * 1.25);
+        // প্রায় একরঙা ছবিতে জোর করে white/black point বসাব না।
+        if (high > low + 8) {
+            for (let i = 0; i < data.length; i += 4) {
+                const oldLum = 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
+                const mapped = clampCrop((oldLum - low) * 255 / (high - low), 0, 255);
+                const newLum = oldLum * (1 - amount) + mapped * amount;
+                const scale = oldLum > 1 ? newLum / oldLum : 0;
+                data[i] = clampCrop(data[i] * scale, 0, 255);
+                data[i + 1] = clampCrop(data[i + 1] * scale, 0, 255);
+                data[i + 2] = clampCrop(data[i + 2] * scale, 0, 255);
+            }
+        }
+
+        // Unsharp mask: ঝাপসা প্রান্ত ও লেখাকে আরও পরিষ্কার করে।
+        const source = new Uint8ClampedArray(data);
+        const w = canvas.width, h = canvas.height;
+        const sharp = Math.min(7.8, a.level * 2.6);
+        for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+                const i = (y * w + x) * 4;
+                const up = i - w * 4, down = i + w * 4, left = i - 4, right = i + 4;
+                for (let c = 0; c < 3; c++) {
+                    const blur = (source[up + c] + source[down + c] + source[left + c] + source[right + c] + source[i + c] * 4) / 8;
+                    data[i + c] = clampCrop(source[i + c] + (source[i + c] - blur) * sharp, 0, 255);
+                }
+            }
+        }
+        ctx.putImageData(imageData, 0, 0);
+    }
+    return canvas;
+}
+
+function renderPerspectiveCrop(outW,outH) {
+    const canvas=document.createElement('canvas');canvas.width=outW;canvas.height=outH;
+    const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,outW,outH);
+    const rows=12,cols=12, grid=[];
+    for(let r=0;r<=rows;r++){
+        grid[r]=[];
+        for(let c=0;c<=cols;c++){
+            const u=c/cols,v=r/rows,pt=mapUnitSquareToQuad(cropQuad,u,v);
+            grid[r][c]={src:{x:pt.x/cropView.width*cropSourceImage.naturalWidth,y:pt.y/cropView.height*cropSourceImage.naturalHeight},dst:{x:u*outW,y:v*outH}};
+        }
+    }
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+        const a=grid[r][c],b=grid[r][c+1],d=grid[r+1][c],e=grid[r+1][c+1];
+        drawWarpTriangle(ctx,cropSourceImage,[a.src,b.src,e.src],[a.dst,b.dst,e.dst]);
+        drawWarpTriangle(ctx,cropSourceImage,[a.src,e.src,d.src],[a.dst,e.dst,d.dst]);
+    }
+    return canvas;
+}
+document.getElementById('cropCancelButton').addEventListener('click',closeSignatureCropEditor);
+document.getElementById('cropCloseButton').addEventListener('click',closeSignatureCropEditor);
+document.getElementById('cropApplyButton').addEventListener('click',()=>{
+    if(!cropSourceImage.naturalWidth||!isValidCropQuad(cropQuad))return;
+    let warped;
+    if(cropTarget.type==='signature') warped=renderPerspectiveCrop(396,100);
+    else if(cropTarget.type==='form-photo') warped=renderPerspectiveCrop(120,140);
+    else warped=renderPerspectiveCrop(1420,920); // দুইটি ইমেজের চূড়ান্ত অনুপাত সর্বদা 3.55:2.3
+    // সব adjustment এখানে পিক্সেলে স্থায়ীভাবে বসিয়ে তারপর image preview-তে পাঠানো হয়।
+    const output=applyCropAdjustments(warped);
+    const dataUrl=output.toDataURL('image/jpeg',.96);
+    if(cropTarget.type==='signature'){
+        document.getElementById('ImgPreview_2').src=dataUrl;
+    } else if(cropTarget.type==='form-photo') {
+        document.getElementById('ImgPreview_1').src=dataUrl;
+    } else {
+        const slot=cropTarget.slot;
+        mediaCroppedImages[slot]=dataUrl;
+        const img=document.getElementById('mediaPreview'+slot);
+        img.src=dataUrl;img.hidden=false;
+        document.getElementById('mediaPlaceholder'+slot).hidden=true;
+        document.getElementById('mediaPreviewWrap'+slot).classList.add('scan-running');
+        document.getElementById('imageModalStatus').textContent=`ছবি ${slot} ক্রপ সম্পন্ন — প্রিভিউতে স্ক্যানিং অ্যানিমেশন চলছে।`;
+    }
+    closeSignatureCropEditor();
+});
+
+// উপরের ইমেজ আইকনের পপআপ: দুইটি আলাদা ছবি, গ্যালারি বা ক্যামেরা থেকে নেওয়া যাবে।
+document.getElementById('imageUploadButton').addEventListener('click',()=>{imageImportModal.hidden=false;});
+document.getElementById('imageModalClose').addEventListener('click',()=>{imageImportModal.hidden=true;});
+[1,2].forEach(slot=>{
+    document.getElementById('mediaPick'+slot).addEventListener('click',()=>document.getElementById('mediaFile'+slot).click());
+    document.getElementById('mediaCamera'+slot).addEventListener('click',()=>document.getElementById('mediaCameraFile'+slot).click());
+    ['mediaFile'+slot,'mediaCameraFile'+slot].forEach(id=>{
+        document.getElementById(id).addEventListener('change',event=>{
+            const file=event.target.files&&event.target.files[0];
+            if(file)openPerspectiveCropEditor(file,{type:'media',slot,inputId:id});
+        });
+    });
+});
+document.getElementById('fillImageInfoButton').addEventListener('click',()=>{
+    const count=[mediaCroppedImages[1],mediaCroppedImages[2]].filter(Boolean).length;
+    document.getElementById('imageModalStatus').textContent=count
+        ? `${count}টি ছবি প্রস্তুত। ছবি থেকে তথ্য পূরণের নিয়ম পরবর্তী আপডেটে যুক্ত হবে।`
+        : 'আগে অন্তত একটি ছবি নির্বাচন করে ক্রপ করুন।';
+});
+function resetMediaImages(){
+    mediaCroppedImages={1:'',2:''};
+    [1,2].forEach(slot=>{
+        const img=document.getElementById('mediaPreview'+slot);img.removeAttribute('src');img.hidden=true;
+        document.getElementById('mediaPlaceholder'+slot).hidden=false;
+        document.getElementById('mediaPreviewWrap'+slot).classList.remove('scan-running');
+        ['mediaFile'+slot,'mediaCameraFile'+slot].forEach(id=>document.getElementById(id).value='');
+    });
+    document.getElementById('imageModalStatus').textContent='ছবি ক্রপ করে প্রিভিউ প্রস্তুত করুন।';
+}
+
+// জন্ম তারিখ ফরম্যাটার (dd mmm yyyy)
+function formatDOB(date) {
+    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    let d = date.getDate().toString().padStart(2,'0');
+    let m = months[date.getMonth()];
+    let y = date.getFullYear();
+    return `${d} ${m} ${y}`;
+}
+
+// প্রদানের তারিখ ফরম্যাটার (dd/mm/yyyy)
+function formatDOI(date) {
+    let d = date.getDate().toString().padStart(2,'0');
+    let m = (date.getMonth() + 1).toString().padStart(2,'0');
+    let y = date.getFullYear();
+    return `${d}/${m}/${y}`;
+}
+
+// প্রদানের তারিখ আজকের দিন অটোফিল
+window.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('DateofIssue').value = formatDOI(new Date());
+});
+
+// জন্মতারিখ: ফুল-উইডথ টেক্সট ইনপুটে dd/mm/yyyy টাইপ, blur-এ dd mmm yyyy।
+function dobTextToISO(value) {
+    if (!value) return '';
+    const months = {jan:'01',feb:'02',mar:'03',apr:'04',may:'05',jun:'06',jul:'07',aug:'08',sep:'09',oct:'10',nov:'11',dec:'12'};
+    let match = String(value).trim().match(/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})$/);
+    if (match && months[match[2].toLowerCase()]) return `${match[3]}-${months[match[2].toLowerCase()]}-${match[1].padStart(2,'0')}`;
+    match = String(value).trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if (match) return `${match[3]}-${match[2].padStart(2,'0')}-${match[1].padStart(2,'0')}`;
+    return /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : '';
+}
+function validISODate(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return false;
+    const [y,m,d]=iso.split('-').map(Number);
+    const dt=new Date(y,m-1,d);
+    return dt.getFullYear()===y && dt.getMonth()===m-1 && dt.getDate()===d;
+}
+function formatDOBFromISO(iso) {
+    if (!validISODate(iso)) return '';
+    const [year,month,day]=iso.split('-').map(Number);
+    return formatDOB(new Date(year,month-1,day));
+}
+const dobInput=document.getElementById('dob');
+const dobCalendarInput=document.getElementById('dobCalendarInput');
+function dobTypingMask(value) {
+    const digits=String(value).replace(/[^0-9]/g,'').slice(0,8);
+    if(digits.length<=2)return digits;
+    if(digits.length<=4)return digits.slice(0,2)+'/'+digits.slice(2);
+    return digits.slice(0,2)+'/'+digits.slice(2,4)+'/'+digits.slice(4);
+}
+dobInput.addEventListener('focus',function(){
+    const iso=dobTextToISO(this.value);
+    if(iso){const [y,m,d]=iso.split('-');this.value=`${d}/${m}/${y}`;}
+});
+dobInput.addEventListener('input',function(){
+    const before=this.value.slice(0,this.selectionStart||0);
+    const digitCount=(before.match(/[0-9]/g)||[]).length;
+    this.value=dobTypingMask(this.value);
+    let pos=0,count=0;
+    while(pos<this.value.length && count<digitCount){if(/[0-9]/.test(this.value[pos]))count++;pos++;}
+    if(pos<this.value.length && this.value[pos]==='/')pos++;
+    try{this.setSelectionRange(pos,pos);}catch(e){}
+});
+dobInput.addEventListener('blur',function(){
+    const iso=dobTextToISO(this.value);
+    if(iso && validISODate(iso)) this.value=formatDOBFromISO(iso);
+});
+document.getElementById('dobCalendarButton').addEventListener('click',function(){
+    const iso=dobTextToISO(dobInput.value);
+    dobCalendarInput.value=validISODate(iso)?iso:'';
+    if(typeof dobCalendarInput.showPicker==='function'){try{dobCalendarInput.showPicker();return;}catch(e){}}
+    dobCalendarInput.focus();dobCalendarInput.click();
+});
+dobCalendarInput.addEventListener('change',function(){
+    if(validISODate(this.value)) dobInput.value=formatDOBFromISO(this.value);
+});
+
+// ইংরেজি সংখ্যা → বাংলা সংখ্যা
+function engToBanglaDigits(str) {
+    const map = {0:"০",1:"১",2:"২",3:"৩",4:"৪",5:"৫",6:"৬",7:"৭",8:"৮",9:"৯"};
+    return str.replace(/[0-9]/g, d => map[d]);
+}
+
+// PDF থেকে তথ্য পড়া: টেক্সটের জন্য MuPDF (নমুনা ফর্মের একই পদ্ধতি),
+// আর ছবির প্রিভিউ রেন্ডার করার জন্য আগের PDF.js পদ্ধতি রাখা হয়েছে।
+const pdfInput = document.getElementById('pdfFileInput');
+const pdfButton = document.getElementById('pdfUploadButton');
+const pdfStatus = document.getElementById('pdfUploadStatus');
+const usePin17 = document.getElementById('usePin17');
+let importedPdfData = null;
+let importedPdfPhotoDataUrl = '';
+
+// PDF.js কেবল প্রথম পৃষ্ঠার ছবি crop করার কাজে ব্যবহৃত হবে।
+if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+
+function setPdfStatus(message, kind = '') {
+    pdfStatus.textContent = message;
+    pdfStatus.className = `pdf-upload-status ${kind}`.trim();
+}
+
+function applyImportedId() {
+    if (!importedPdfData) return;
+    document.getElementById('nid').value = usePin17.checked
+        ? (importedPdfData.pin || '')
+        : (importedPdfData.nid || '');
+}
+usePin17.addEventListener('change', applyImportedId);
+
+// ---- নমুনা ফর্মের MuPDF parser: বাংলা Unicode ঠিক করা ও লেবেল খোঁজা ----
+function cleanPdfLine(value) {
+    let s = String(value == null ? '' : value).replace(/\u0000/g, '').normalize('NFC');
+    // PDF text extraction-এ বাংলা কার/চিহ্ন দ্বিগুণ হলে একবার রাখা হয়।
+    s = s.replace(/([ািীুূৃেৈোৌ])\1+/g, '$1');
+    s = s.replace(/ঃ[ংা]ঃ/g, 'ঃ');
+    s = s.replace(/ঃঃ+/g, 'ঃ');
+    s = s.replace(/\s+/g, ' ').replace(/\s+([,।])/g, '$1').trim();
+    return s;
+}
+
+function bnDigitsToEn(value) {
+    return String(value).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+}
+
+// লেবেল মেলানোর সময় স্পেস, কোলন ও যতিচিহ্ন উপেক্ষা করা হয়।
+const PDF_IGNORED = /[\s:ঃ()\[\]{}.\-*\/\\|,_'"“”‘’—–\u200c\u200d\ufeff]/;
+function normalizePdfLabel(value) {
+    let s = cleanPdfLine(value).toLowerCase();
+    s = s.replace(/\u09df/g, '\u09af\u09bc')
+         .replace(/\u09dc/g, '\u09a1\u09bc')
+         .replace(/\u09dd/g, '\u09a2\u09bc');
+    let out = '';
+    for (let i = 0; i < s.length; i++) {
+        if (!PDF_IGNORED.test(s[i])) out += s[i];
+    }
+    return out;
+}
+
+function remainderAfterPdfLabel(line, significantCount) {
+    let count = 0, i = 0;
+    for (; i < line.length && count < significantCount; i++) {
+        if (!PDF_IGNORED.test(line[i])) count++;
+    }
+    return line.slice(i).replace(/^[\s:ঃ\-—–=|)\]}]+/, '').trim();
+}
+
+const PDF_FIELD_LABELS = {
+    // Bangladesh Election Commission report, Citizen table and printed NID card
+    nameBn: ['নাম (বাংলা)', 'নাম বাংলা', 'Name (Bangla)', 'Name Bangla', 'নাম'],
+    nameEn: ['নাম (ইংরেজি)', 'নাম (ইংরেজী)', 'নাম ইংরেজি', 'Name (English)', 'Name English'],
+    father: ['পিতার নাম', 'পিতা', 'Father Name', "Father's Name", 'Fathers Name'],
+    mother: ['মাতার নাম', 'মাতা', 'Mother Name', "Mother's Name", 'Mothers Name'],
+    dob: ['জন্ম তারিখ', 'জন্মতারিখ', 'Date of Birth', 'DOB'],
+    birthplace: ['জন্মস্থান', 'জন্ম স্থান', 'Birth Place', 'Place of Birth', 'Birthplace'],
+    nid: ['জাতীয় পরিচয় পত্র নম্বর', 'জাতীয় পরিচয় পত্র নম্বর', 'জাতীয় পরিচয়পত্র নম্বর',
+          'জাতীয় পরিচয়পত্র নম্বর', 'জাতীয় পরিচয়পত্রের নম্বর', 'National ID Number',
+          'National ID No', 'National ID', 'ID NO', 'ID Number', 'NID Number', 'NID No'],
+    pin: ['পিন নম্বর', 'PIN Number', 'PIN No', 'PIN', 'Pin'],
+    present: ['বর্তমান ঠিকানা', 'Present Address'],
+    permanent: ['স্থায়ী ঠিকানা', 'স্থায়ী ঠিকানা', 'Permanent Address']
+};
+
+const PDF_STOP_LABELS = [
+    'জাতীয় পরিচিতি তথ্য', 'জাতীয় পরিচিতি তথ্য', 'ব্যক্তিগত তথ্য', 'ব্যক্তি', 'অন্যান্য তথ্য', 'অন্যান্য',
+    'ভোটার নম্বর', 'ভোটার এলাকা', 'ভোটার তথ্য', 'পেশা', 'লিঙ্গ', 'ধর্ম', 'রক্তের গ্রুপ',
+    'শিক্ষাগত যোগ্যতা', 'বৈবাহিক অবস্থা', 'মোবাইল নম্বর', 'মোবাইল', 'ইমেইল',
+    'স্বামী স্ত্রীর নাম', 'ঠিকানা', 'উপরে প্রদর্শিত', 'This is Software',
+    'NID or Voter', 'Search By', 'Voter Number', 'Voter Area', 'Occupation', 'Gender'
+];
+
+const PDF_ALL_LABEL_NORMS = [];
+Object.keys(PDF_FIELD_LABELS).forEach(key => {
+    PDF_FIELD_LABELS[key].forEach(label => PDF_ALL_LABEL_NORMS.push(normalizePdfLabel(label)));
+});
+const PDF_STOP_NORMS = PDF_STOP_LABELS.map(normalizePdfLabel).concat(PDF_ALL_LABEL_NORMS);
+
+function isPdfStopLine(line) {
+    const normalized = normalizePdfLabel(line);
+    if (!normalized) return true;
+    return PDF_STOP_NORMS.some(label => normalized === label || normalized.indexOf(label) === 0);
+}
+
+function findPdfLabel(lines, labels) {
+    const norms = labels.map(normalizePdfLabel);
+    const lineNorms = lines.map(normalizePdfLabel);
+    for (let j = 0; j < norms.length; j++) {
+        for (let i = 0; i < lines.length; i++) {
+            if (lineNorms[i] === norms[j]) return { index: i, sameLine: '' };
+        }
+    }
+    for (let j = 0; j < norms.length; j++) {
+        for (let i = 0; i < lines.length; i++) {
+            if (lineNorms[i].length > norms[j].length && lineNorms[i].indexOf(norms[j]) === 0) {
+                return { index: i, sameLine: remainderAfterPdfLabel(lines[i], norms[j].length) };
+            }
+        }
+    }
+    return null;
+}
+
+function scalarPdfValue(lines, labels) {
+    const hit = findPdfLabel(lines, labels);
+    if (!hit) return '';
+    if (hit.sameLine) return hit.sameLine;
+    const next = lines[hit.index + 1];
+    if (!next || isPdfStopLine(next)) return '';
+    return next;
+}
+
+function addressPdfValue(lines, labels) {
+    const hit = findPdfLabel(lines, labels);
+    if (!hit) return '';
+    const parts = hit.sameLine ? [hit.sameLine] : [];
+    for (let i = hit.index + 1; i < lines.length; i++) {
+        if (isPdfStopLine(lines[i])) break;
+        parts.push(lines[i]);
+    }
+    return cleanPdfLine(parts.join(' '));
+}
+
+function digitsOnlyPdf(value) {
+    return bnDigitsToEn(value || '').replace(/[^0-9]/g, '');
+}
+
+function findPdfDigitRun(text, length) {
+    const runs = bnDigitsToEn(text).match(/[0-9]+/g) || [];
+    for (let i = 0; i < runs.length; i++) {
+        if (runs[i].length === length) return runs[i];
+    }
+    return '';
+}
+
+const PDF_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function pdfMonthNumber(name) {
+    const key = name.slice(0, 3).toLowerCase();
+    for (let i = 0; i < 12; i++) if (PDF_MONTHS[i].toLowerCase() === key) return i + 1;
+    return 0;
+}
+
+function formatPdfDob(raw) {
+    const value = bnDigitsToEn(cleanPdfLine(raw));
+    if (!value) return '';
+    let year, month, day, match;
+    if ((match = value.match(/(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/))) {
+        year = +match[1]; month = +match[2]; day = +match[3];
+    } else if ((match = value.match(/(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/))) {
+        day = +match[1]; month = +match[2]; year = +match[3];
+    } else if ((match = value.match(/(\d{1,2})(?:st|nd|rd|th)?[\s\-/]+([A-Za-z]{3,9})\.?[\s\-/ ,]+(\d{4})/))) {
+        day = +match[1]; month = pdfMonthNumber(match[2]); year = +match[3];
+    } else if ((match = value.match(/([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})/))) {
+        month = pdfMonthNumber(match[1]); day = +match[2]; year = +match[3];
+    } else {
+        return value;
+    }
+    if (!year || month < 1 || month > 12 || day < 1 || day > 31) return value;
+    return String(day).padStart(2, '0') + ' ' + PDF_MONTHS[month - 1] + ' ' + year;
+}
+
+function firstInlinePdfValue(lines, labelRegex, stopRegex) {
+    for (const line of lines) {
+        const match = line.match(labelRegex);
+        if (!match) continue;
+        let value = line.slice(match.index + match[0].length).trim();
+        if (stopRegex) value = value.split(stopRegex)[0];
+        value = cleanPdfLine(value);
+        if (value) return value;
+    }
+    return '';
+}
+
+function extractCitizenAddress(text, heading) {
+    const source = String(text || '');
+    const headerRe = heading === 'present' ? /Present\s+Address/i : /Permanent\s+Address/i;
+    const startMatch = headerRe.exec(source);
+    if (!startMatch) return '';
+    const start = startMatch.index + startMatch[0].length;
+    let end = source.length;
+    const tail = source.slice(start);
+    const nextHeader = heading === 'present'
+        ? /Permanent\s+Address/i.exec(tail)
+        : /Education\b|NID\s+Father\b|Blood\s+Group\b/i.exec(tail);
+    if (nextHeader) end = start + nextHeader.index;
+    const block = cleanPdfLine(source.slice(start, end));
+    if (!block) return '';
+
+    function cell(labelRegex, stopRegex) {
+        const m = labelRegex.exec(block);
+        if (!m) return '';
+        const rest = block.slice(m.index + m[0].length);
+        const stop = stopRegex ? stopRegex.exec(rest) : null;
+        return cleanPdfLine(stop ? rest.slice(0, stop.index) : rest);
+    }
+    const division = cell(/Division\s*/i, /District\b/i);
+    const district = cell(/District\s*/i, /RMO\b|City\s+Corporation|Upozila\b/i);
+    const upazila = cell(/Upozila\s*/i, /Union\s*\/\s*Ward|Mouza\s*\/\s*Moholla/i);
+    const union = cell(/Union\s*\/\s*Ward\s*/i, /Mouza\s*\/\s*Moholla/i);
+    const mouza = cell(/Mouza\s*\/\s*Moholla\s*/i, /Additional\s+Mouza\s*\/\s*Moholla|Ward\s+For/i);
+    const postOffice = cell(/Post\s+Office\s*/i, /Postal\s+Code/i);
+    const postalCode = cell(/Postal\s+Code\s*/i, /Region\b/i);
+    const region = cell(/Region\s*/i, null);
+
+    // Citizen টেবিলের গ্রাম/রাস্তা ঘরটি অনেক সময় Additional শব্দের পরে থাকে।
+    let village = '';
+    const homeIndex = block.toLowerCase().lastIndexOf('home/holding');
+    if (homeIndex >= 0) {
+        const additionalIndex = block.toLowerCase().lastIndexOf('additional', homeIndex);
+        if (additionalIndex >= 0) village = cleanPdfLine(block.slice(additionalIndex + 'additional'.length, homeIndex));
+    }
+    village = village.replace(/^(?:village\s*\/\s*road)?\s*/i, '').replace(/\s*(?:no)?\s*$/i, '').trim();
+
+    const parts = [];
+    if (division) parts.push('বিভাগ: ' + division);
+    if (district) parts.push('জেলা: ' + district);
+    if (upazila) parts.push('উপজেলা: ' + upazila);
+    if (union) parts.push('ইউনিয়ন/ওয়ার্ড: ' + union);
+    if (mouza) parts.push('মৌজা/মহল্লা: ' + mouza);
+    if (village && village !== '-') parts.push('গ্রাম/রাস্তা: ' + village);
+    if (postOffice) parts.push('ডাকঘর: ' + postOffice);
+    if (postalCode) parts.push('পোস্ট কোড: ' + bnDigitsToEn(postalCode));
+    if (!parts.length && region) parts.push('অঞ্চল: ' + region);
+    return parts.join(', ');
+}
+
+function extractCardAddress(text) {
+    const source = String(text || '');
+    const m = /(?:ঠিকানা|Address)\s*[:ঃ]?\s*([\s\S]*?)(?=\s+(?:নাম|Name)\s*[:：]|$)/i.exec(source);
+    return m ? cleanPdfLine(m[1]).replace(/\s*[|•].*$/, '') : '';
+}
+
+function parseNidPdfText(text) {
+    const rawText = String(text || '');
+    const lines = rawText.split(/\r?\n/).map(cleanPdfLine).filter(Boolean);
+    const data = {
+        nameBn: scalarPdfValue(lines, PDF_FIELD_LABELS.nameBn),
+        nameEn: scalarPdfValue(lines, PDF_FIELD_LABELS.nameEn),
+        father: scalarPdfValue(lines, PDF_FIELD_LABELS.father),
+        mother: scalarPdfValue(lines, PDF_FIELD_LABELS.mother),
+        dob: formatPdfDob(scalarPdfValue(lines, PDF_FIELD_LABELS.dob)),
+        birthplace: scalarPdfValue(lines, PDF_FIELD_LABELS.birthplace),
+        nid: digitsOnlyPdf(scalarPdfValue(lines, PDF_FIELD_LABELS.nid)),
+        pin: digitsOnlyPdf(scalarPdfValue(lines, PDF_FIELD_LABELS.pin)),
+        present: extractCitizenAddress(rawText, 'present') || addressPdfValue(lines, PDF_FIELD_LABELS.present),
+        permanent: extractCitizenAddress(rawText, 'permanent') || addressPdfValue(lines, PDF_FIELD_LABELS.permanent)
+    };
+
+    // Printed NID card often uses shorter inline labels instead of report-table labels.
+    const inlineNameBn = firstInlinePdfValue(lines, /^\s*নাম\s*[:ঃ：]\s*/i);
+    const inlineNameEn = firstInlinePdfValue(lines, /^\s*Name\s*[:：]\s*/i, /\s+(?:রক্তের|Blood\s+Group)/i);
+    const inlineFather = firstInlinePdfValue(lines, /(?:^|[\s,])পিতা\s*[:ঃ：]\s*/i, /\s+র্‌?$/i);
+    const inlineMother = firstInlinePdfValue(lines, /(?:^|[\s,])মাতা\s*[:ঃ：]\s*/i, /\s+(?:প্রদানকারী|Date\s+of\s+Birth)/i);
+    data.nameBn = inlineNameBn || data.nameBn;
+    data.nameEn = inlineNameEn || data.nameEn;
+    data.father = inlineFather || data.father;
+    data.mother = inlineMother || data.mother;
+
+    // Inline birthplace on card layouts (sometimes beside Blood Group).
+    if (!data.birthplace) {
+        const place = /(?:জন্মস্থান|Birth\s*Place)\s*[:ঃ：]?\s*([^\n]+?)(?=\s+(?:মুদ্রণ|Date\s+of\s+Birth|জন্ম তারিখ)|$)/i.exec(rawText);
+        if (place) data.birthplace = cleanPdfLine(place[1]);
+    }
+    if (!data.dob) {
+        const dob = /Date\s+of\s+Birth\s*[:：]?\s*([^\n]+)/i.exec(rawText);
+        if (dob) data.dob = formatPdfDob(dob[1]);
+    }
+    if (!data.nid) {
+        const idMatch = /(?:National\s+ID|ID\s*NO|NID)\s*[:：]?\s*([০-৯0-9]{10,17})/i.exec(rawText);
+        if (idMatch) data.nid = digitsOnlyPdf(idMatch[1]);
+    }
+    if (!data.pin) {
+        const pinMatch = /\bPin\s*[:：]?\s*([০-৯0-9]{17})/i.exec(rawText);
+        if (pinMatch) data.pin = digitsOnlyPdf(pinMatch[1]);
+    }
+    if (!data.present) data.present = extractCardAddress(rawText);
+
+    // Distinctive digit lengths are only used after label-based extraction.
+    if (!data.pin) data.pin = findPdfDigitRun(rawText, 17);
+    if (!data.nid) data.nid = findPdfDigitRun(rawText, 10);
+    return data;
+}
+
+
+// MuPDF WASM — নমুনা ফর্মে ব্যবহৃত একই structured-text extraction technique।
+let mupdfPromise = null;
+function loadMuPdf() {
+    if (!mupdfPromise) {
+        mupdfPromise = import('https://cdn.jsdelivr.net/npm/mupdf@1.28.6/dist/mupdf.js')
+            .catch(error => { mupdfPromise = null; throw error; });
+    }
+    return mupdfPromise;
+}
+
+// MuPDF-তে custom Bengali font-map থাকলে কিছু অক্ষর ভাঙা আসতে পারে।
+// কেবল তখনই OCR fallback লোড হয়; স্বাভাবিক রিপোর্টে OCR চালানোর দরকার নেই।
+let tesseractScriptPromise = null;
+async function loadTesseractJs() {
+    if (window.Tesseract) return window.Tesseract;
+    if (!tesseractScriptPromise) {
+        tesseractScriptPromise = new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+            script.onload = () => resolve(window.Tesseract);
+            script.onerror = () => { tesseractScriptPromise = null; reject(new Error('OCR_LIBRARY_LOAD_FAILED')); };
+            document.head.appendChild(script);
+        });
+    }
+    return tesseractScriptPromise;
+}
+
+async function renderPdfPageForOcr(bytes) {
+    if (!window.pdfjsLib) throw new Error('PDFJS_UNAVAILABLE');
+    const pdf = await pdfjsLib.getDocument({ data: bytes.slice() }).promise;
+    try {
+        const page = await pdf.getPage(1);
+        const viewport = page.getViewport({ scale: 2.8 });
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.ceil(viewport.width);
+        canvas.height = Math.ceil(viewport.height);
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        return canvas;
+    } finally {
+        await pdf.destroy();
+    }
+}
+
+async function recognizePdfTextWithOcr(bytes, includeCardAddress = false) {
+    const Tesseract = await loadTesseractJs();
+    const canvas = await renderPdfPageForOcr(bytes);
+    const worker = await Tesseract.createWorker('ben+eng', 1, {
+        logger: message => {
+            if (message && message.status === 'recognizing text' && Number.isFinite(message.progress)) {
+                setPdfStatus('PDF-এর বাংলা/ইংরেজি লেখা উদ্ধার হচ্ছে… ' + Math.round(message.progress * 100) + '%');
+            }
+        }
+    });
+    try {
+        const result = await worker.recognize(canvas);
+        let addressText = '';
+        if (includeCardAddress) {
+            // Printed NID card-এর ঠিকানা পৃষ্ঠার ডান-উপরের অংশে থাকে।
+            // ওই অংশ বড় করে আলাদাভাবে OCR করলে ছোট বাংলা অক্ষর ভালো ধরা পড়ে।
+            const crop = document.createElement('canvas');
+            const sx = Math.round(canvas.width * 0.54);
+            const sy = Math.round(canvas.height * 0.065);
+            const sw = Math.round(canvas.width * 0.455);
+            const sh = Math.round(canvas.height * 0.105);
+            crop.width = sw * 2;
+            crop.height = sh * 2;
+            crop.getContext('2d').drawImage(canvas, sx, sy, sw, sh, 0, 0, crop.width, crop.height);
+            const addressResult = await worker.recognize(crop);
+            addressText = addressResult && addressResult.data ? addressResult.data.text || '' : '';
+        }
+        return { text: result && result.data ? result.data.text || '' : '', addressText };
+    } finally {
+        await worker.terminate();
+    }
+}
+
+function formatCardAddressOcr(text) {
+    const raw = cleanPdfLine(String(text || '').replace(/\r?\n/g, ' '));
+    const start = raw.search(/বাসা\s*\/\s*হোল্ডিং|গ্রাম\s*\/\s*রাস্তা|ডাকঘর/);
+    if (start < 0) return '';
+    let value = raw.slice(start);
+    const unrelated = /\s+(?:রক্তের|Blood\s+Group|জন্মস্থান|মুদ্রণ|দানকারী|signature|Group\s*[:：]|প\s*\/\s*\d+)/i.exec(value);
+    if (unrelated) value = value.slice(0, unrelated.index);
+    value = value.replace(/বাসা\s*\/\s*হোল্ডিং[ং]?\s*[:ঃ]?\s*/i, 'বাসা/হোল্ডিং: ');
+    value = value.replace(/গ্রাম\s*\/\s*রাস্তা\s*[:ঃ]?\s*/i, ', গ্রাম/রাস্তা: ');
+    value = value.replace(/ডাকঘর\s*[:ঃ]?\s*/i, ', ডাকঘর: ');
+    value = value.replace(/[,،]\s*,/g, ',').replace(/\s+-\s*/g, ', ');
+    value = value.replace(/,+/g, ',').replace(/^,|,$/g, '').trim();
+    return cleanPdfLine(value);
+}
+
+function banglaQuality(value) {
+    const s = String(value || '');
+    const letters = (s.match(/[A-Za-z\u0980-\u09FF]/g) || []).length;
+    const bangla = (s.match(/[\u0980-\u09FF]/g) || []).length;
+    return letters ? bangla / letters : 0;
+}
+
+function needsPdfOcr(data) {
+    const banglaFields = [data.nameBn, data.father, data.mother, data.birthplace].join(' ');
+    const hasFontMapArtifacts = /[ÏƁĺŽ]/.test(banglaFields);
+    return hasFontMapArtifacts || !data.nameBn || !data.nameEn || !data.father || !data.mother || !data.dob ||
+        (!data.nid && !data.pin) || !data.birthplace || banglaQuality(data.nameBn) < 0.72 ||
+        banglaQuality(data.father) < 0.72 || banglaQuality(data.mother) < 0.72;
+}
+
+function banglaCharacterCount(value) {
+    return (String(value || '').match(/[\u0980-\u09FF]/g) || []).length;
+}
+
+function mergeOcrPdfData(base, ocr) {
+    const result = { ...base };
+    ['nameBn', 'father', 'mother', 'birthplace', 'present', 'permanent'].forEach(key => {
+        if (!ocr[key]) return;
+        const oldValue = result[key] || '';
+        const betterQuality = banglaQuality(ocr[key]) > banglaQuality(oldValue) + 0.03;
+        const moreBanglaText = banglaCharacterCount(ocr[key]) > banglaCharacterCount(oldValue) + 1;
+        const removesExtractionNoise = oldValue && (
+            /[ÏƁĺŽ]/.test(oldValue) ||
+            (ocr[key].length < oldValue.length - 4 &&
+             (banglaCharacterCount(ocr[key]) >= banglaCharacterCount(oldValue) - 1 ||
+              /দানকারী|কর্তৃপ|স্বাক্ষর|দানের তারিখ|মুদ্রণ/i.test(oldValue)))
+        );
+        if (!oldValue || betterQuality || moreBanglaText || removesExtractionNoise) result[key] = ocr[key];
+    });
+    ['nameEn', 'dob', 'nid', 'pin'].forEach(key => {
+        if (ocr[key] && (!result[key] || (key === 'nameEn' && ocr[key].length > result[key].length + 2))) {
+            result[key] = ocr[key];
+        }
+    });
+    return result;
+}
+
+function extractMuPdfText(mupdf, bytes) {
+    const document = mupdf.Document.openDocument(bytes, 'application/pdf');
+    let text = '';
+    for (let i = 0; i < document.countPages(); i++) {
+        text += document.loadPage(i).toStructuredText('preserve-whitespace').asText() + '\n';
+    }
+    return text;
+}
+
+// PDF-এর ভেতরের আসল JPEG ছবি বের করা হয়। Citizen রিপোর্ট ও NID কার্ডে
+// পোর্ট্রেটটি আলাদা embedded image হিসেবে থাকে; নির্দিষ্ট পেজ-অবস্থান crop করা লাগে না।
+function scanEmbeddedPdfJpegs(bytes) {
+    const found = [];
+    for (let i = 0; i < bytes.length - 4; i++) {
+        if (bytes[i] !== 0xFF || bytes[i + 1] !== 0xD8 || bytes[i + 2] !== 0xFF) continue;
+        let j = i + 2, width = 0, height = 0, end = -1;
+        while (j < bytes.length - 4) {
+            if (bytes[j] !== 0xFF) { j++; continue; }
+            const marker = bytes[j + 1];
+            if (marker === 0xD9) { end = j + 2; break; }
+            if (marker === 0xDA) {
+                for (let k = j + 2; k < bytes.length - 1; k++) {
+                    if (bytes[k] === 0xFF && bytes[k + 1] === 0xD9) { end = k + 2; break; }
+                }
+                break;
+            }
+            if (marker === 0xD8 || (marker >= 0xD0 && marker <= 0xD7) || marker === 0x01) { j += 2; continue; }
+            const segmentLength = (bytes[j + 2] << 8) | bytes[j + 3];
+            if (segmentLength < 2) break;
+            if (marker >= 0xC0 && marker <= 0xCF && marker !== 0xC4 && marker !== 0xC8 && marker !== 0xCC) {
+                height = (bytes[j + 5] << 8) | bytes[j + 6];
+                width = (bytes[j + 7] << 8) | bytes[j + 8];
+            }
+            j += 2 + segmentLength;
+        }
+        if (end > i && width >= 80 && height >= 100) {
+            found.push({ bytes: bytes.slice(i, end), width, height, type: 'image/jpeg' });
+            i = end - 1;
+        }
+    }
+    return found;
+}
+
+function extractEmbeddedPdfPortrait(bytes) {
+    const candidates = scanEmbeddedPdfJpegs(bytes).filter(image => {
+        const ratio = image.width / image.height;
+        return ratio >= 0.52 && ratio <= 0.98 && image.height >= 120 && image.width >= 80;
+    });
+    candidates.sort((a, b) => (b.width * b.height) - (a.width * a.height));
+    return candidates[0] || null;
+}
+
+function pdfBytesToDataUrl(bytes, mimeType = 'image/jpeg') {
+    let binary = '';
+    const chunkSize = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, Math.min(i + chunkSize, bytes.length)));
+    }
+    return `data:${mimeType};base64,${btoa(binary)}`;
+}
+
+function multiplyPdfMatrices(left, right) {
+    const [a,b,c,d,e,f]=left, [g,h,i,j,k,l]=right;
+    return [a*g+c*h, b*g+d*h, a*i+c*j, b*i+d*j, a*k+c*l+e, b*k+d*l+f];
+}
+function transformPdfPoint(m, x, y) {
+    return { x:m[0]*x+m[2]*y+m[4], y:m[1]*x+m[3]*y+m[5] };
+}
+
+// PDF.js operator list থেকে wide embedded image (যেমন 396x100 signature)-এর
+// page rectangle বের করে render করা হয়। SMask/alpha PDF renderer নিজেই composite করে।
+async function extractPdfSignatureDataUrl(pdfDocument, rawText = '') {
+    if (!pdfDocument || !window.pdfjsLib) return '';
+    const OPS = pdfjsLib.OPS || {};
+    const imageOps = new Set([OPS.paintImageXObject, OPS.paintJpegXObject].filter(v => typeof v === 'number'));
+    for (let pageNumber = 1; pageNumber <= pdfDocument.numPages; pageNumber++) {
+        const page = await pdfDocument.getPage(pageNumber);
+        const viewport = page.getViewport({ scale: 3 });
+        const operatorList = await page.getOperatorList();
+        let ctm = [1,0,0,1,0,0];
+        const stack = [];
+        const candidates = [];
+        for (let i=0; i<operatorList.fnArray.length; i++) {
+            const fn = operatorList.fnArray[i];
+            const args = operatorList.argsArray[i] || [];
+            if (fn === OPS.save) { stack.push(ctm.slice()); continue; }
+            if (fn === OPS.restore) { ctm = stack.pop() || [1,0,0,1,0,0]; continue; }
+            if (fn === OPS.transform && args.length >= 6) { ctm = multiplyPdfMatrices(ctm, args.slice(0,6)); continue; }
+            if (fn === OPS.setTransform && args.length >= 6) { ctm = args.slice(0,6); continue; }
+            if (!imageOps.has(fn)) continue;
+            const imgW = Number(args[1]), imgH = Number(args[2]);
+            if (!(imgW >= 180 && imgH >= 35)) continue;
+            const ratio = imgW / imgH;
+            if (ratio < 2.5 || ratio > 5.5) continue;
+            const corners = [[0,0],[1,0],[1,1],[0,1]].map(([x,y]) => {
+                const pagePoint = transformPdfPoint(ctm,x,y);
+                return transformPdfPoint(viewport.transform,pagePoint.x,pagePoint.y);
+            });
+            const xs=corners.map(p=>p.x), ys=corners.map(p=>p.y);
+            const rect={left:Math.min(...xs),top:Math.min(...ys),right:Math.max(...xs),bottom:Math.max(...ys)};
+            const rectW=rect.right-rect.left, rectH=rect.bottom-rect.top;
+            if (!(rectW > 20 && rectH > 5)) continue;
+            if (rect.right <= 0 || rect.bottom <= 0 || rect.left >= viewport.width || rect.top >= viewport.height) continue;
+            const rectRatio=rectW/rectH;
+            if (rectRatio < 2.4 || rectRatio > 5.7) continue;
+            candidates.push({rect,imgW,imgH,score:Math.abs(Math.log(ratio/3.96)) + Math.abs(Math.log(rectRatio/ratio))});
+        }
+        if (!candidates.length) continue;
+        candidates.sort((a,b)=>a.score-b.score);
+        const candidate=candidates[0], margin=2;
+        const fullViewport=page.getViewport({scale:3});
+        const pageCanvas=document.createElement('canvas');
+        pageCanvas.width=Math.ceil(fullViewport.width);pageCanvas.height=Math.ceil(fullViewport.height);
+        const pageContext=pageCanvas.getContext('2d',{willReadFrequently:true});
+        await page.render({canvasContext:pageContext,viewport:fullViewport}).promise;
+        let sx=Math.max(0,Math.floor(candidate.rect.left-margin));
+        let sy=Math.max(0,Math.floor(candidate.rect.top-margin));
+        let sw=Math.min(pageCanvas.width-sx,Math.ceil(candidate.rect.right+margin)-sx);
+        let sh=Math.min(pageCanvas.height-sy,Math.ceil(candidate.rect.bottom+margin)-sy);
+        if (sw<=0 || sh<=0) continue;
+        // Some reports draw a thin frame behind the signature XObject; trim
+        // the outer frame while keeping the handwritten/printed signature intact.
+        const insetX=Math.max(1,Math.round(sw*.018)), insetY=Math.max(1,Math.round(sh*.085));
+        sx+=insetX; sy+=insetY; sw-=insetX*2; sh-=insetY*2;
+        if (sw<=0 || sh<=0) continue;
+        const signatureCanvas=document.createElement('canvas');
+        signatureCanvas.width=Math.max(396,Math.min(1200,candidate.imgW));
+        signatureCanvas.height=Math.max(100,Math.min(400,candidate.imgH));
+        const sigContext=signatureCanvas.getContext('2d');
+        sigContext.fillStyle='#fff';sigContext.fillRect(0,0,signatureCanvas.width,signatureCanvas.height);
+        sigContext.drawImage(pageCanvas,sx,sy,sw,sh,0,0,signatureCanvas.width,signatureCanvas.height);
+        return signatureCanvas.toDataURL('image/png');
+    }
+
+    // Fallback for Citizen report exports that keep the 396x100 signature image
+    // at the right side below the portrait, even when an older PDF.js build does
+    // not expose its image XObject transform in the operator list.
+    if (/\bCitizen\b|Name\s*\(Bangla\)/i.test(String(rawText || '')) && pdfDocument.numPages > 0) {
+        const page = await pdfDocument.getPage(1);
+        const viewport = page.getViewport({scale:3});
+        const canvas = document.createElement('canvas');
+        canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+        const ctx=canvas.getContext('2d',{willReadFrequently:true});
+        await page.render({canvasContext:ctx,viewport}).promise;
+        const sx=Math.round(canvas.width*0.774), sy=Math.round(canvas.height*0.266);
+        const sw=Math.round(canvas.width*0.153), sh=Math.round(canvas.height*0.029);
+        if (sw>0 && sh>0 && sx+sw<=canvas.width && sy+sh<=canvas.height) {
+            const crop=document.createElement('canvas');crop.width=396;crop.height=100;
+            const cropCtx=crop.getContext('2d',{willReadFrequently:true});
+            cropCtx.fillStyle='#fff';cropCtx.fillRect(0,0,crop.width,crop.height);
+            const insetX=Math.max(1,Math.round(sw*.018)), insetY=Math.max(1,Math.round(sh*.085));
+            cropCtx.drawImage(canvas,sx+insetX,sy+insetY,sw-insetX*2,sh-insetY*2,0,0,crop.width,crop.height);
+            const pixels=cropCtx.getImageData(0,0,crop.width,crop.height).data;
+            let darkPixels=0;
+            for(let i=0;i<pixels.length;i+=4){if(pixels[i]<185||pixels[i+1]<185||pixels[i+2]<185)darkPixels++;}
+            if(darkPixels>18) return crop.toDataURL('image/png');
+        }
+    }
+    return '';
+}
+
+async function renderPdfPhoto(page) {
+    const viewport = page.getViewport({ scale: 2 });
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    canvas.width = Math.ceil(viewport.width);
+    canvas.height = Math.ceil(viewport.height);
+    await page.render({ canvasContext: context, viewport }).promise;
+
+    // আগের কার্যকর crop অবস্থান রাখা হয়েছে; শুধু ছবির জন্য PDF.js ব্যবহৃত হচ্ছে।
+    const cropX = Math.round(canvas.width * 0.076);
+    const cropY = Math.round(canvas.height * 0.255);
+    const cropWidth = Math.round(canvas.width * 0.141);
+    const cropHeight = Math.round(canvas.height * 0.131);
+    if (cropX < 0 || cropY < 0 || cropX + cropWidth > canvas.width || cropY + cropHeight > canvas.height) return '';
+
+    const photoCanvas = document.createElement('canvas');
+    photoCanvas.width = cropWidth;
+    photoCanvas.height = cropHeight;
+    photoCanvas.getContext('2d').drawImage(canvas, cropX, cropY, cropWidth, cropHeight, 0, 0, cropWidth, cropHeight);
+    return photoCanvas.toDataURL('image/jpeg', 0.94);
+}
+
+function clearPdfMappedFields() {
+    ['nameBangla', 'nameEnglish', 'nid', 'parentHusbandName', 'motherName', 'dob', 'birthPlace', 'fulladdress']
+        .forEach(id => { document.getElementById(id).value = ''; });
+    usePin17.checked = false;
+    document.getElementById('Img_1').value = '';
+    document.getElementById('Img_2').value = '';
+    importedPdfPhotoDataUrl = '';
+    document.getElementById('ImgPreview_1').src = 'useric.jpg';
+    document.getElementById('ImgPreview_2').src = 'Signic.png';
+}
+
+pdfButton.addEventListener('click', () => pdfInput.click());
+pdfInput.addEventListener('change', async () => {
+    const file = pdfInput.files && pdfInput.files[0];
+    if (!file) return;
+    if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+        setPdfStatus('দয়া করে একটি PDF ফাইল নির্বাচন করুন।', 'error');
+        pdfInput.value = '';
+        return;
+    }
+
+    pdfButton.disabled = true;
+    setPdfStatus('PDF পড়া হচ্ছে… প্রথমবার লাইব্রেরি লোড হতে একটু সময় লাগতে পারে।');
+    clearPdfMappedFields();
+    importedPdfData = null;
+
+    try {
+        const buffer = await file.arrayBuffer();
+        const bytes = new Uint8Array(buffer);
+        const header = String.fromCharCode(...bytes.slice(0, 5));
+        if (!header.startsWith('%PDF')) throw new Error('NOT_PDF');
+
+        // প্রথমে MuPDF দিয়ে টেক্সট বের করে নমুনা ফর্মের parser চালানো হয়।
+        const mupdf = await loadMuPdf();
+        const rawText = extractMuPdfText(mupdf, bytes);
+        let parsed = parseNidPdfText(rawText);
+
+        // Scan/corrupt-font card PDFs get Bengali+English OCR as a second pass.
+        // Normal Citizen/report PDFs stay on the faster native-text path.
+        if (needsPdfOcr(parsed)) {
+            try {
+                setPdfStatus('PDF-এর টেক্সট যাচাই হচ্ছে… প্রয়োজন হলে ছবির লেখা থেকেও তথ্য পড়া হবে।');
+                const looksLikePrintedCard = /National\s+ID\s+Card|ID\s*NO/i.test(rawText);
+                const ocrResult = await recognizePdfTextWithOcr(bytes, looksLikePrintedCard);
+                const ocrParsed = parseNidPdfText(ocrResult.text);
+                const cardAddress = formatCardAddressOcr(ocrResult.addressText);
+                if (cardAddress) ocrParsed.present = cardAddress;
+                parsed = mergeOcrPdfData(parsed, ocrParsed);
+            } catch (ocrError) {
+                console.warn('PDF OCR fallback was not available:', ocrError);
+            }
+        }
+
+        importedPdfData = { nid: parsed.nid || '', pin: parsed.pin || '' };
+        document.getElementById('nameBangla').value = parsed.nameBn || '';
+        document.getElementById('nameEnglish').value = parsed.nameEn || '';
+        document.getElementById('parentOrHusband').value = 'পিতা';
+        document.getElementById('parentHusbandName').value = parsed.father || '';
+        document.getElementById('motherName').value = parsed.mother || '';
+        document.getElementById('dob').value = parsed.dob || '';
+        document.getElementById('birthPlace').value = parsed.birthplace || '';
+        // মূল ফর্মে ঠিকানার একটি ঘর আছে: বর্তমান ঠিকানা অগ্রাধিকার, না থাকলে স্থায়ী ঠিকানা।
+        document.getElementById('fulladdress').value = parsed.present || parsed.permanent || '';
+        applyImportedId(); // ডিফল্টে NID; চেক করলে PIN বসবে।
+
+        // PDF-এর embedded portrait-কে Data URL-এ রূপান্তর করা হয়, যাতে NID.html
+        // আলাদা ট্যাবে খুললেও localStorage থেকে ছবিটি অক্ষতভাবে পাওয়া যায়।
+        let photoDataUrl = '';
+        let signatureDataUrl = '';
+        const embeddedPortrait = extractEmbeddedPdfPortrait(bytes);
+        if (embeddedPortrait) {
+            photoDataUrl = pdfBytesToDataUrl(embeddedPortrait.bytes, embeddedPortrait.type);
+            document.getElementById('ImgPreview_1').src = photoDataUrl;
+        }
+
+        // PDF.js দিয়ে signature XObject-এর অবস্থান শনাক্ত করে render করা হয়;
+        // এটি PDF-এর soft-mask/transparent signature-ও ঠিকভাবে ধরে।
+        let pdfForImages = null;
+        if (window.pdfjsLib) {
+            try {
+                pdfForImages = await pdfjsLib.getDocument({ data: bytes.slice() }).promise;
+                if (!photoDataUrl) {
+                    const firstPage = await pdfForImages.getPage(1);
+                    const fallbackPhoto = await renderPdfPhoto(firstPage);
+                    if (fallbackPhoto) {
+                        photoDataUrl = fallbackPhoto;
+                        document.getElementById('ImgPreview_1').src = photoDataUrl;
+                    }
+                }
+                signatureDataUrl = await extractPdfSignatureDataUrl(pdfForImages, rawText);
+                if (signatureDataUrl) document.getElementById('ImgPreview_2').src = signatureDataUrl;
+            } catch (imageError) {
+                console.warn('PDF embedded image/signature extraction failed:', imageError);
+            } finally {
+                if (pdfForImages) await pdfForImages.destroy();
+            }
+        }
+        importedPdfPhotoDataUrl = photoDataUrl;
+
+        const textFields = [parsed.nameBn, parsed.nameEn, parsed.father, parsed.mother,
+            parsed.dob, parsed.nid || parsed.pin, parsed.birthplace, parsed.present || parsed.permanent];
+        const foundCount = textFields.filter(Boolean).length;
+        if (foundCount === 0) {
+            importedPdfData = null;
+            if (photoDataUrl) {
+                setPdfStatus('ছবি পাওয়া গেছে, কিন্তু প্রয়োজনীয় লেখা শনাক্ত হয়নি। এই PDF-এর লেখা স্ক্যান/ফন্ট-এনকোডেড হতে পারে; প্রয়োজনে ঘরগুলো হাতে পূরণ করুন।', 'error');
+            } else {
+                setPdfStatus('PDF থেকে প্রয়োজনীয় তথ্য শনাক্ত করা যায়নি। ফাইলটি স্ক্যান/ছবিভিত্তিক বা সুরক্ষিত হতে পারে।', 'error');
+            }
+        } else {
+            let photoNote = photoDataUrl ? ' ছবি যুক্ত হয়েছে।' : ' ছবি স্বয়ংক্রিয়ভাবে পাওয়া যায়নি।';
+            if (signatureDataUrl) photoNote += ' PDF-এর সিগনেচারও যুক্ত হয়েছে।';
+            else photoNote += ' সিগনেচার না থাকলে বা শনাক্ত না হলে সিগনেচার ঘরে ক্লিক করে যোগ করতে পারবেন।';
+            setPdfStatus(`তথ্য যুক্ত হয়েছে। ${foundCount}টি তথ্য পাওয়া গেছে। অনুপস্থিত তথ্যের ঘর ফাঁকা রাখা হয়েছে।${photoNote}`, 'success');
+        }
+    } catch (error) {
+        console.error('PDF import error:', error);
+        if (error && error.message === 'NOT_PDF') {
+            setPdfStatus('এটি সঠিক PDF ফাইল নয়। অন্য একটি PDF নির্বাচন করুন।', 'error');
+        } else if (String(error && error.message || '').toLowerCase().includes('password')) {
+            setPdfStatus('PDF-টি পাসওয়ার্ড-সুরক্ষিত। আনলক করা PDF দিয়ে চেষ্টা করুন।', 'error');
+        } else {
+            setPdfStatus('PDF পড়া যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন; MuPDF লাইব্রেরি প্রথমবার CDN থেকে লোড হয়।', 'error');
+        }
+    } finally {
+        pdfButton.disabled = false;
+        pdfInput.value = '';
+    }
+});
+
+// সম্পূর্ণ ফর্ম রিসেট: সব লেখা, ছবি, PDF-ডেটা ও সিলেকশন মুছে ফেলা হবে।
+document.getElementById('resetFormButton').addEventListener('click', () => {
+    if (!cropModal.hidden) closeSignatureCropEditor();
+    imageImportModal.hidden = true;
+    resetMediaImages();
+    document.getElementById('nidBN').reset();
+    document.getElementById('Img_1').value = '';
+    document.getElementById('Img_2').value = '';
+    importedPdfPhotoDataUrl = '';
+    document.getElementById('ImgPreview_1').src = 'useric.jpg';
+    document.getElementById('ImgPreview_2').src = 'Signic.png';
+    document.getElementById('DateofIssue').value = '';
+    document.getElementById('dob').type = 'text';
+    document.getElementById('dobCalendarInput').value = '';
+    importedPdfData = null;
+    pdfInput.value = '';
+    setPdfStatus('');
+});
+
+// ফর্ম সাবমিট
+document.getElementById('nidBN').addEventListener('submit', e=>{
+    e.preventDefault();
+
+    const data = {
+        photo: document.getElementById("ImgPreview_1").src,
+        sign: document.getElementById("ImgPreview_2").src,
+        nameBN: document.getElementById("nameBangla").value,
+        nameEN: document.getElementById("nameEnglish").value,
+        nid: document.getElementById("nid").value,
+        fatherOrhusbandDrop: document.getElementById("parentOrHusband").value,
+        fatherOrhusbandName: document.getElementById("parentHusbandName").value,
+        motherName: document.getElementById("motherName").value,
+        dob: document.getElementById("dob").value,
+        dop: document.getElementById("birthPlace").value,
+        blG: document.getElementById("bloodGroup").value,
+        doi: engToBanglaDigits(document.getElementById("DateofIssue").value),
+        FullAddress: document.getElementById("fulladdress").value
+    };
+
+    // বারকোড টেক্সট বানানো
+const barcodeText =
+    `<pin>${data.nid}</pin>`+
+    `<name>${data.nameEN.replace(/\s+/g, "+")}</name>`+
+    `<DOB>${data.dob.replace(/\s+/g, "+")}</DOB>`+
+    `<TYPE>A</TYPE><V>2.0</V>`+
+    `<ds>302c021401f01e01d2bb703d206ab128ee007b4d45db462f02140c44258fe9c9457a657e05e572b3e613294bca87</ds>`;
+
+// প্রতিটি ট্যাগ আলাদাভাবে encode করা
+const encoded =
+    "%3Cpin%3E" + encodeURIComponent(data.nid) + "%3C%2Fpin%3E" +
+    "%3Cname%3E" + data.nameEN.replace(/\s+/g, "+") + "%3C%2Fname%3E" +
+    "%3CDOB%3E" + data.dob.replace(/\s+/g, "+") + "%3C%2FDOB%3E" +
+    "%3CTYPE%3EA%3C%2FTYPE%3E" +
+    "%3CV%3E2.0%3C%2FV%3E" +
+    "%3Cds%3E302c021401f01e01d2bb703d206ab128ee007b4d45db462f02140c44258fe9c9457a657e05e572b3e613294bca87%3C%2Fds%3E%0A";
+
+// ফাইনাল ইউআরএল
+data.barcodeURL = `https://barcode.tec-it.com/barcode.ashx?data=${encoded}&code=PDF417&imagetype=Png`;
+
+
+    // ফর্মের ঠিকানা সংরক্ষণ করা, যাতে NID পেজের Edit বাটনে ফিরলে আগের তথ্য পাওয়া যায়।
+    data.returnUrl = window.location.href;
+    localStorage.setItem("nidData", JSON.stringify(data));
+
+    // একই ট্যাবে NID.html খোলা (নতুন ট্যাব/পপ-আপ ব্লক সমস্যা এড়াতে)।
+    window.location.href = new URL("NID.html", window.location.href).href;
+});
+</script>
+
+
+
+<script>
+/* NID.html-এর Edit বাটন থেকে ফিরলে সংরক্ষিত তথ্য ফর্মে বসানো */
+(function restoreNidForm() {
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem("nidData") || "null"); }
+  catch (e) { saved = null; }
+  if (!saved) return;
+
+  const fields = {
+    nameBangla: "nameBN",
+    nameEnglish: "nameEN",
+    nid: "nid",
+    parentOrHusband: "fatherOrhusbandDrop",
+    parentHusbandName: "fatherOrhusbandName",
+    motherName: "motherName",
+    dob: "dob",
+    birthPlace: "dop",
+    bloodGroup: "blG",
+    fulladdress: "FullAddress"
+  };
+
+  Object.entries(fields).forEach(([elementId, key]) => {
+    const el = document.getElementById(elementId);
+    if (el && saved[key] != null) {
+      el.value = saved[key];
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  });
+
+  const issue = document.getElementById("DateofIssue");
+  if (issue && saved.doi) {
+    issue.value = String(saved.doi).replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
+    issue.dispatchEvent(new Event("input", { bubbles: true }));
+    issue.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  const photo = document.getElementById("ImgPreview_1");
+  if (photo && saved.photo) photo.src = saved.photo;
+  const sign = document.getElementById("ImgPreview_2");
+  if (sign && saved.sign) sign.src = saved.sign;
+})();
+</script>
+
+</body>
+</html>
